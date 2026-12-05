@@ -4,7 +4,7 @@ title: "Why was my MQTT publish denied?"
 seo_title: "Why Was My MQTT Publish Denied? Causes & How to Diagnose | TrailMQ"
 description: "An MQTT publish fails or silently disappears. The four real causes — auth, permissions, topic scope, wildcards — and how to find which one it was."
 date: 2026-09-14
-last_modified_at: 2026-09-14
+last_modified_at: 2026-12-05
 category: "Distinctions"
 tags:
   - MQTT
@@ -228,6 +228,12 @@ cd TrailMQ
 ```
 
 Then trigger the denial yourself and read the record that results.
+
+The
+[reproducible proof](https://github.com/RainerGewalt/TrailMQ/blob/master/docs/why-was-my-mqtt-access-denied.md){:target="_blank" rel="noopener"}
+shows a recorded run of five MQTT actions under one policy, side by side on
+TrailMQ 3.1.1 and on Mosquitto 2.1.2 secured with its Dynamic Security plugin, with the
+commands to repeat it.
 
 [See a real denied publish, start to finish →]({{ '/#demo' | relative_url }})
 
