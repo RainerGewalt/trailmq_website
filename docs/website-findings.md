@@ -17,9 +17,10 @@ the website's own prior copy:
 | `docs/scenarios/02-denied-actions.md` | the three denial classes and the `ACLMon` decision line |
 | `docs/media/preview-*.jpg` | the actual UI: column names, reason wording, verdict panel |
 
-Product version referenced by the site: **3.1.1**, matching the published release
+Product version referenced by the site: **3.1.2**, matching the published release
 and `release.yaml` in the distribution repository. (Was 3.1.0 until 2026-09-19,
-while the repository had already shipped 3.1.1 on 2026-09-16.)
+while the repository had already shipped 3.1.1 on 2026-09-16; was 3.1.1 until
+2026-12-05, while 3.1.2 had been published on 2026-11-28.)
 
 ---
 

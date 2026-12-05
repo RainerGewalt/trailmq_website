@@ -149,6 +149,8 @@ This test exposes the difference between a dashboard counter, a broker decision 
 
 ---
 
+<div id="how-trailmq-311-maps-to-this-checklist" style="scroll-margin-top: 96px"></div>
+
 ## How TrailMQ {{ site.product_version }} maps to this checklist
 
 TrailMQ is a self-hosted MQTT broker with policy enforcement and attributed decision records built in. Standard MQTT clients connect directly.
