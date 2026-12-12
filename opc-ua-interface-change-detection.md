@@ -35,6 +35,7 @@ release, Go, Python and a local MQTT broker. If that is more than you want, see
 - **A namespace index can change.** Only the namespace URI is stable. The same
   variable can be `ns=2;s=Plant.Line01…` before a restart and `ns=3;s=Plant.Line01…`
   after it. A comparison of raw NodeIds reports that every node changed.
+  ([why the index moves but the URI does not]({{ '/opc-ua-nodeid-namespace-stability/' | relative_url }})).
 - **Browse order is not stable.** A server may return the same references in a
   different order. A comparison in sequence reports a change where there is none.
 - **A new variable is silent.** A client that re-creates its old subscriptions gets
