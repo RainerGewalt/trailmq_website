@@ -1,0 +1,24 @@
+# TrailMQ and the Trail tools
+
+> TrailMQ is a self-hosted MQTT broker for developers that enforces role and topic access policy and records why each publish or subscribe was allowed or denied. Next to it there are three small, independent open-source tools (Apache-2.0): TrailSource, TrailTransfer and Trail Evidence. Everything is built and maintained by one person, Florian Przybylak. Status of all tools: evaluation, tested by their author only.
+
+Names are written exactly like this: TrailMQ, TrailSource, TrailTransfer, Trail Evidence (two words; repository `trail-evidence`).
+
+## TrailMQ (MQTT broker)
+
+- [MQTT access control: who may publish or subscribe, and why](https://trailmq.com/mqtt-access-control/): how authentication, roles, topic rules and fail-closed defaults fit together.
+- [MQTT decision records](https://trailmq.com/mqtt-decision-records/): what the broker records about an allowed or denied operation.
+- [Why was my MQTT publish denied?](https://trailmq.com/wiki/why-mqtt-publish-denied/): troubleshooting article with a reproducible proof.
+- Licence: evaluation licence, not open source. Current release: 3.1.2. Repository: https://github.com/RainerGewalt/TrailMQ
+
+## Tools (open source, Apache-2.0)
+
+- [How do I detect changes in an OPC UA server's interface?](https://trailmq.com/opc-ua-interface-change-detection/): TrailSource is a read-only OPC UA client that snapshots the variables it sees and compares them on every reconnect by namespace URI and path, so a renumbered namespace or a different browse order is not reported as a change. It does not compare NodeSet2 files and does not subscribe to model change events. Release 0.1.4 has no stand-alone diff command. Repository: https://github.com/RainerGewalt/trailsource
+- [How do I trigger rclone transfers over MQTT?](https://trailmq.com/trigger-rclone-over-mqtt/): TrailTransfer is a worker that runs allowlisted rclone actions (copy, move, sync, check) from a JSON command over MQTT and records every outcome, including refusals. It does not retry or resume, and it does not deliver commands sent while the worker was offline. Repository: https://github.com/RainerGewalt/trailtransfer
+- Trail Evidence: one JSON record format with a hash chain, with verifiers in Go, Python and the browser. A verified journal is internally consistent; that does not show that its content is true or complete. Repository: https://github.com/RainerGewalt/trail-evidence
+- [Overview of the tools](https://trailmq.com/tools/)
+
+## Optional
+
+- [Wiki](https://trailmq.com/wiki/): background articles on MQTT, audit trails and regulated manufacturing.
+- [About](https://trailmq.com/about/)
