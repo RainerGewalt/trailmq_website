@@ -18,6 +18,7 @@
       <li><a href="{{ '/#demo' | relative_url }}">See a decision</a></li>
       <li><a href="{{ '/mqtt-access-control/' | relative_url }}" {% if page.url contains '/mqtt-access-control' %}class="active"{% endif %}>Access control</a></li>
       <li><a href="{{ '/mqtt-decision-records/' | relative_url }}" {% if page.url contains '/mqtt-decision-records' %}class="active"{% endif %}>Decision records</a></li>
+      <li><a href="{{ '/tools/' | relative_url }}" {% if page.url contains '/tools' or page.url contains '/opc-ua-interface-change-detection' or page.url contains '/trigger-rclone-over-mqtt' %}class="active"{% endif %}>Tools</a></li>
       <li><a href="{{ '/wiki/' | relative_url }}" {% if page.url contains '/wiki' %}class="active"{% endif %}>Wiki</a></li>
       <li><a href="{{ '/#faq' | relative_url }}">FAQ</a></li>
     </ul>
@@ -40,6 +41,7 @@
     <a href="{{ '/mqtt-access-control/' | relative_url }}">Access control</a>
     <a href="{{ '/mqtt-decision-records/' | relative_url }}">Decision records</a>
     <a href="{{ '/industrial-mqtt-security/' | relative_url }}">Industrial MQTT security</a>
+    <a href="{{ '/tools/' | relative_url }}">Tools</a>
     <a href="{{ '/wiki/' | relative_url }}">Wiki</a>
     <a href="{{ '/architecture-thinking/' | relative_url }}">Architecture</a>
     <a href="{{ '/#faq' | relative_url }}">FAQ</a>
