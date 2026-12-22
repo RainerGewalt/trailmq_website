@@ -1353,6 +1353,13 @@ code.topic,
 /* Once the script has taken over, only one step is in the DOM flow, so the
    separators are gone and a fade is safe. */
 [data-demo-ready] .demo__step + .demo__step { border-top: none; }
+/* The script wraps each step's content in the tab panel, which is what takes
+   keyboard focus. The padding moves onto it so the focus ring still encloses
+   the whole step. */
+[data-demo-ready] .demo__step { padding: 0; }
+.demo__panel { padding: 1.8rem 1.4rem 1.6rem; }
+/* The demo frame clips its content, which used to cut the sides off the ring. */
+.demo__panel:focus-visible { outline-offset: -2px; }
 [data-demo-ready] .demo__step.is-active { animation: demoIn 360ms var(--ease) both; }
 @keyframes demoIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
