@@ -9,7 +9,7 @@ Names are written exactly like this: TrailMQ, TrailSource, TrailTransfer, Trail 
 - [MQTT access control: who may publish or subscribe, and why](https://trailmq.com/mqtt-access-control/): how authentication, roles, topic rules and fail-closed defaults fit together.
 - [MQTT decision records](https://trailmq.com/mqtt-decision-records/): what the broker records about an allowed or denied operation.
 - [Why was my MQTT publish denied?](https://trailmq.com/wiki/why-mqtt-publish-denied/): troubleshooting article with a reproducible proof.
-- Licence: evaluation licence, not open source. Current release: 3.1.2. Repository: https://github.com/RainerGewalt/TrailMQ
+- Licence: evaluation licence, not open source. Non-production evaluation, proofs of concept and demonstrations are permitted; production use is not. Safety-related, life-safety and emergency-control uses are excluded without exception. Current release: 3.1.2. Repository: https://github.com/RainerGewalt/TrailMQ
 
 ## Tools (open source, Apache-2.0)
 

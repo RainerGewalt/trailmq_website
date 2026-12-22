@@ -19,12 +19,39 @@ last_modified_at: 2026-12-22
 
 | Usage type | License |
 |------------|---------|
-| Personal learning and local demos | Permitted under the evaluation license |
-| Local, non-production technical evaluation | Permitted under the evaluation license |
-| Internal demonstrations | Permitted under the evaluation license |
-| Production, commercial or customer-facing use | Separate written agreement required |
+| Personal learning and local experimentation | Permitted under the evaluation license |
+| Non-production technical evaluation, including a proof of concept | Permitted under the evaluation license |
+| Demonstrating TrailMQ internally or to a prospective customer or partner | Permitted under the evaluation license |
+| Production use | Requires a separately assessed TrailMQ production offering and written agreement |
+| Commercial or customer-facing services | Separate written agreement required |
 | Managed hosting or offering TrailMQ as a service | Separate written agreement required |
 | Redistribution, sale or sublicensing | Not permitted without a separate agreement |
+| Safety-related, life-safety or emergency-control use | **Excluded without exception.** A commercial agreement for the Evaluation Preview does not lift this |
+
+There is no production offering today.
+
+## Intended purpose and excluded uses
+
+Section 2 of the license, word for word:
+
+> TrailMQ Evaluation Preview is intended solely for local, non-production
+> technical evaluation. It is not intended for production operation,
+> safety-related functions, life-safety systems, emergency control, or use where
+> failure could directly result in injury, physical damage, or interruption of
+> critical operations. Production use requires a separately assessed TrailMQ
+> production offering and written agreement.
+>
+> This is a statement of intended purpose, not only a limit on permission. No
+> part of this repository, its documentation, its scenarios, its screenshots, or
+> any other TrailMQ publication should be read as a representation that the
+> Evaluation Preview is suitable for controlling, protecting, supervising, or
+> interlocking a physical process, a machine, a vehicle, a building system, or
+> any operation in which people or property can come to harm.
+>
+> The safety-related exclusion in this section is absolute. Unlike the
+> restrictions in section 3, it is not lifted by a commercial agreement for the
+> Evaluation Preview; a safety-related deployment would require a different
+> product, separately assessed for that purpose.
 
 The backend and frontend are delivered as proprietary Docker images. Their source is not included in the public distribution.
 

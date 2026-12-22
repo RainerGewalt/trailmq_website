@@ -72,9 +72,11 @@ decision, TrailMQ {{ site.product_version }} does not provide that today.
 Extending integrity verification to MQTT decision records is in development and
 is not available now. Scope and availability may change.
 
-Two further boundaries worth knowing during evaluation. The public package is
+Three further boundaries worth knowing during evaluation. The public package is
 for **local, non-production evaluation**; demo certificates and generated users
-are not deployment-ready. And **configuration sync uses merge semantics**, so
+are not deployment-ready. Safety-related functions, life-safety systems and emergency
+control are [excluded without exception]({{ '/license/#intended-purpose-and-excluded-uses' | relative_url }}).
+And **configuration sync uses merge semantics**, so
 removing a user from `config.yaml` does not revoke a user already persisted in
 the runtime database — follow the documented offboarding path.
 
