@@ -32,8 +32,10 @@
 #   0  nothing a visitor could notice (it may still list "todo" and "orphan")
 #   1  a source was replaced since its copies were made, or a listed copy is
 #      missing: visitors would get a wrong or a broken picture
+#   2  the check could not run (wrong argument, no sha1sum/shasum)
 #
-# Needs sha1sum, and for encoding cwebp (Debian/Ubuntu: sudo apt install webp).
+# Needs sha1sum or shasum, and for encoding cwebp (Debian/Ubuntu: sudo apt
+# install webp).
 # File names must not contain spaces.
 
 set -euo pipefail
@@ -60,7 +62,13 @@ case "${1:-}" in
   *)        echo "usage: $0 [--check|--force]" >&2; exit 2 ;;
 esac
 
-command -v sha1sum >/dev/null || { echo "sha1sum not found" >&2; exit 2; }
+if command -v sha1sum >/dev/null; then
+  sha1() { sha1sum "$1" | cut -d' ' -f1; }
+elif command -v shasum >/dev/null; then
+  sha1() { shasum -a 1 "$1" | cut -d' ' -f1; }
+else
+  echo "neither sha1sum nor shasum found" >&2; exit 2
+fi
 if [ "$mode" != "check" ]; then
   command -v cwebp >/dev/null || { echo "cwebp not found (sudo apt install webp)" >&2; exit 2; }
 fi
@@ -110,10 +118,10 @@ for set in "${SETS[@]}"; do
   files=( $glob )
   shopt -u nullglob
 
-  for src in "${files[@]}"; do
+  for src in ${files[@]+"${files[@]}"}; do
     sources=$((sources + 1))
     name="$(basename "$src")"; stem="${name%.*}"; ext="${name##*.}"
-    sha="$(sha1sum "$src" | cut -d' ' -f1)"
+    sha="$(sha1 "$src")"
 
     entry="$(recorded_entry "$src")"
     listed="$(printf '%s\n' "$entry" | sed -n 's/.*src: "\/\([^"]*\)".*/\1/p')"
