@@ -139,6 +139,42 @@
     sections.forEach(function (s) { spy.observe(s); });
   }
 
+  // Boxes that scroll sideways (code samples, wide tables) have to be
+  // reachable from the keyboard, or what overflows can only be read with a
+  // pointer: not every browser lets a plain scrolling box take focus. A box
+  // becomes a tab stop only while it actually overflows and holds nothing
+  // focusable of its own, so a sample that fits costs no extra key press.
+  var scrollers = Array.prototype.slice.call(
+    document.querySelectorAll('pre, .code-block, .doc-table-wrap'));
+  function syncScrollers() {
+    scrollers.forEach(function (el) {
+      var ours = el.hasAttribute('data-scroll-focus');
+      var needed = el.scrollWidth > el.clientWidth + 1 &&
+        !el.querySelector('a[href], button, input, select, textarea, [tabindex]');
+      if (needed && !ours && !el.hasAttribute('tabindex')) {
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('data-scroll-focus', '');
+      } else if (!needed && ours) {
+        el.removeAttribute('tabindex');
+        el.removeAttribute('data-scroll-focus');
+      }
+    });
+  }
+  if (scrollers.length) {
+    if ('ResizeObserver' in window) {
+      // Reports once on observe and again whenever a box changes size, which
+      // also covers a demo step or an answer being opened later. Measuring in
+      // its callback costs no extra layout.
+      var scrollerSizes = new ResizeObserver(syncScrollers);
+      scrollers.forEach(function (el) { scrollerSizes.observe(el); });
+    } else {
+      syncScrollers();
+      window.addEventListener('resize', syncScrollers);
+    }
+    // The web font changes how wide a line of code is without resizing its box.
+    window.addEventListener('load', syncScrollers);
+  }
+
   // In-page links ("/#demo", "#top") are left to the browser. It scrolls
   // smoothly (scroll-behavior in the stylesheet, switched off there for
   // reduced motion), clears the fixed header (scroll-padding-top), puts the

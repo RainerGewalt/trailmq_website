@@ -172,6 +172,9 @@ strong { font-weight: 600; color: var(--ink-900); }
 /* The main landmark only takes focus when the skip link sends it there,
    so it must never draw a ring during ordinary mouse use. */
 main:focus { outline: none; }
+/* Scrolling boxes that app.js makes focusable: the ring goes inside, because
+   several of them sit in a clipping frame that would cut an outer one off. */
+[data-scroll-focus]:focus-visible { outline-offset: -2px; }
 
 /* Skip link: off-screen until focused, then pinned over the header. */
 .skip-link {
