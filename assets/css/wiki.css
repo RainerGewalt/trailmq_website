@@ -1320,11 +1320,11 @@ body.wiki .site-header .nav__mobile {
   background: rgba(3, 31, 29, 0.98);
 }
 
-body.wiki .site-header .nav__mobile a {
+body.wiki .site-header .nav__mobile > a {
   color: rgba(255, 255, 255, 0.76) !important;
 }
 
-body.wiki .site-header .nav__mobile a:hover {
+body.wiki .site-header .nav__mobile > a:hover {
   color: #ffffff !important;
 }
 

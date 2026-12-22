@@ -379,9 +379,18 @@ main:focus { outline: none; }
   backdrop-filter: blur(14px);
   border-top: 1px solid rgba(255,255,255,0.08);
   padding: 1rem var(--gut) 1.6rem;
+  /* The header is fixed, so the page cannot scroll the menu into view. On a
+     short screen (a phone held sideways) it has to scroll inside itself, or
+     its last entries are out of reach. 73px = header bar + bottom border. */
+  max-height: calc(100vh - 73px);
+  max-height: calc(100dvh - 73px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .nav__mobile.open { display: block; }
-.nav__mobile a {
+/* Direct children only: the two buttons in .nav__cta below are links as well
+   and keep their own button styles. */
+.nav__mobile > a {
   display: block;
   padding: 0.9rem 0.5rem;
   font-size: 1.05rem;
@@ -1087,7 +1096,10 @@ main:focus { outline: none; }
    RESPONSIVE
    ============================================================ */
 @media (max-width: 980px) {
-  .nav__links, .nav__cta { display: none; }
+  /* Only the header bar's own call to action goes away. The mobile menu
+     carries a second .nav__cta (GitHub + "Try it yourself"); an unscoped
+     selector hid that one too and left phones without either button. */
+  .nav__links, .nav > .nav__cta { display: none; }
   .nav__toggle { display: flex; }
   .hero__grid { grid-template-columns: 1fr; }
   .hero__visual { max-width: 460px; }
