@@ -762,7 +762,9 @@ main:focus { outline: none; }
 .qs-download h4 { font-size: 1.02rem; color: var(--ink-900); margin-bottom: 0.45rem; }
 .qs-download p { font-size: 0.93rem; margin-bottom: 0.95rem; }
 .qs-download .btn { margin-bottom: 0.85rem; }
-.qs-download .qs-unsigned { margin-bottom: 0; font-size: 0.82rem; color: var(--ink-500); line-height: 1.6; }
+/* ink-600, not ink-500: the button's glow reaches behind the first line of
+   this note and takes ink-500 below 4.5:1 there. */
+.qs-download .qs-unsigned { margin-bottom: 0; font-size: 0.82rem; color: var(--ink-600); line-height: 1.6; }
 .qs-download .qs-unsigned strong { color: var(--ink-700); }
 .qs-docker { margin-top: 1.4rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .qs-docker a {
