@@ -1564,6 +1564,9 @@ code.topic,
   background: transparent;
   color: rgba(255,255,255,0.88);
   cursor: pointer;
+  /* "Play steps" (the reduced-motion label) must not break across two lines
+     when the three controls share a phone-width row. */
+  white-space: nowrap;
   transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 .demo__btn:hover:not(:disabled) { background: rgba(255,255,255,0.10); border-color: rgba(255,255,255,0.4); }
@@ -1621,7 +1624,10 @@ code.topic,
 .demo__n-num { color: var(--accent-light); font-weight: 600; }
 .demo__title { color: #fff; font-size: clamp(1.1rem, 2.2vw, 1.4rem); margin-bottom: 1rem; line-height: 1.3; }
 .demo__note { margin-top: 1rem; font-size: 0.92rem; line-height: 1.65; color: rgba(255,255,255,0.68); }
-.demo__note strong { color: #fff; }
+/* The global rule paints <strong> in ink, for light sections. Inside the dark
+   demo that is black on near-black, so plain emphasis is lifted to white.
+   Coloured states (.demo__ok, .demo__warn) carry a class and keep their own. */
+.demo strong:not([class]) { color: #fff; }
 .demo__note code { color: var(--teal-200); }
 
 .demo__term { border-radius: var(--r-md); overflow: hidden; border: 1px solid rgba(255,255,255,0.12); background: #06100F; }
@@ -1649,6 +1655,11 @@ code.topic,
 .c-str { color: var(--teal-200); }
 
 .demo__row { border: 1px solid rgba(255,255,255,0.12); border-radius: var(--r-md); background: rgba(255,255,255,0.04); }
+/* Step 6: the lead paragraph above the panel and the caption inside it. Both
+   were added to the markup without rules, so the paragraph sat flush on the
+   panel and the caption touched its border. Spacing only; type is unchanged. */
+.demo__lead { margin-bottom: 1rem; }
+.demo__snapshot { padding: 0.8rem 1rem 0.7rem; border-bottom: 1px dashed rgba(255,255,255,0.09); }
 .demo__rec { display: grid; }
 .demo__rec > div {
   display: grid;
