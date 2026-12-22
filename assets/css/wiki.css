@@ -478,6 +478,10 @@
 .article-header__cover {
   display: block;
   width: 100%;
+  /* height:auto hands the box to aspect-ratio. Without it the height
+     attribute on the <img> wins, max-height turns that into a fixed 480px,
+     and a phone shows a tall portrait slice of a landscape picture. */
+  height: auto;
   aspect-ratio: 16 / 9;
   max-height: 480px;
   object-fit: cover;
@@ -1351,6 +1355,31 @@ body.wiki .site-header .nav__toggle span {
   display: block;
   width: max-content;
   min-width: 100%;
+}
+
+/* Copy button, added by wiki.js after each code block. It stays below the
+   code instead of floating over it: most blocks here are a line or two, and
+   an overlaid button would cover what it copies. Sticky keeps it at the left
+   edge while a long line scrolls sideways. */
+.article-content pre .copy-code {
+  position: sticky;
+  left: 0;
+  margin-top: 0.5rem;
+  padding: 0.3rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink-600);
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-full);
+  transition: color var(--dur), border-color var(--dur), background var(--dur);
+}
+.article-content pre .copy-code:hover {
+  color: var(--teal-700);
+  border-color: var(--teal-300);
+  background: var(--bg-soft);
 }
 
 .article-content table { display: block; max-width: 100%; overflow-x: auto; }
