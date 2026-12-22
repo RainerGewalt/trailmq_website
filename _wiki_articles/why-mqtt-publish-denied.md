@@ -4,7 +4,7 @@ title: "Why was my MQTT publish denied?"
 seo_title: "Why Was My MQTT Publish Denied? Causes & How to Diagnose | TrailMQ"
 description: "An MQTT publish fails or silently disappears. The four real causes — auth, permissions, topic scope, wildcards — and how to find which one it was."
 date: 2026-09-14
-last_modified_at: 2026-12-05
+last_modified_at: 2026-12-22
 category: "Distinctions"
 tags:
   - MQTT
@@ -210,8 +210,8 @@ so rather than letting you assume otherwise.
 ## How TrailMQ handles it
 
 TrailMQ is an MQTT broker that evaluates two independent gates for every action — the
-role's permission, and the topic rule that scopes where it applies — and records the
-decision as it makes it. A refusal keeps the actor, role, client id, action, topic,
+role's permission, and the topic rule that scopes where it applies — and records each
+refusal as it makes it. A refusal keeps the actor, role, client id, action, topic,
 time, outcome and a reason in prose, on one row, filterable by outcome.
 
 It also tells you what its own evidence is worth: the hash-linked integrity chain

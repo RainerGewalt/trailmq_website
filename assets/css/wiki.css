@@ -700,6 +700,8 @@
   transform: scale(1.05);
 }
 .wiki-mobile-toggle svg { width: 24px; height: 24px; }
+/* It floats above the header, so it would cover the end of the open menu. */
+body:has(#navToggle[aria-expanded="true"]) .wiki-mobile-toggle { visibility: hidden; }
 .wiki-overlay {
   display: none;
   position: fixed;

@@ -4,7 +4,7 @@ title: "How to ensure reliable MQTT messaging in GMP-regulated manufacturing"
 seo_title: "Reliable MQTT in GMP Manufacturing: Checklist | TrailMQ"
 description: "A practical GMP MQTT reliability checklist covering QoS, sessions, identity, failure handling, audit trails, validation and data integrity evidence."
 date: 2026-06-30
-last_modified_at: 2026-08-12
+last_modified_at: 2026-12-22
 category: "Foundations"
 tags:
   - MQTT
@@ -202,13 +202,13 @@ The risk is missing evidence around MQTT.
 
 TrailMQ is a self-hosted MQTT broker for paths where access decisions must remain attributable and reviewable. Standard MQTT clients connect directly; there is no TrailMQ SDK, proxy or sidecar.
 
-TrailMQ {{ site.product_version }} applies role permission and namespace/topic policy before the operation proceeds. It records MQTT decisions separately from its hash-linked system/action history.
+TrailMQ {{ site.product_version }} applies role permission and namespace/topic policy before the operation proceeds. It records every refusal, and allowed publishes where message evidence is enabled for the topic, separately from its hash-linked system/action history.
 
 That helps teams answer questions such as:
 
-* who published or subscribed
+* whose publish or subscribe was refused
 * which topic was involved
-* why a message was allowed or blocked
+* why it was refused
 * what configuration changed
 * whether the reviewed record falls inside or outside the system/action chain's validation scope
 

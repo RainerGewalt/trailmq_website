@@ -32,7 +32,7 @@ tense anywhere on the site.
 | **Act**: create/edit topic rules and users in Access, or via REST | Access screenshot, README |
 | **Retest**: re-run the publish, or `./trailmq verify` | README |
 | "Seen in traffic, not configured" topic observations | Access screenshot |
-| Per-topic-rule `Record message evidence` toggle; decisions/refusals always recorded | Access screenshot |
+| Per-topic-rule `Record message evidence` toggle; refusals always recorded; allows counted, allowed publishes recorded with message evidence | Access screenshot |
 | Hash-linked integrity chain over system/action entries, with verdict, entries checked, entries excluded, "External anchoring: None", "Digital signature: None" | Activity screenshot, README |
 | `./trailmq quickstart` / `verify` / `credentials` / `open` / `doctor` | README |
 | Deliberate tamper scenario | `docs/scenarios/04-tamper-evidence.md` |
@@ -47,16 +47,26 @@ tense anywhere on the site.
   TrailMQ repository since its plugin catalogue was removed (TrailMQ PR #33).
   `/architecture-thinking/` presents them as architecture direction only.
 
-### Planned for 3.2 — may be structurally prepared, never claimed
+### Future work — no version, no date, never claimed as available
 
 The site may lay out the **Find → Understand → Check now → Act safely → Retest** flow,
-because Find, Understand, Check now and Act are shipped. The following are 3.2 and are
-marked as such wherever the flow appears:
+because Find, Understand, Check now and Act are shipped, and Retest is a manual step.
+Owner decision of 22 December 2026: the site names no version and no date for
+unreleased work. It uses three categories:
 
-- automatic "smallest safe change" suggestion
-- tamper-evident integrity covering **all** MQTT decision records
-- automated retest / regression of a policy change
-- any organisational approval workflow
+- **Available today**: published and demonstrable functions.
+- **In development**: work that is actually in progress. Every mention says that it is
+  not available, and the homepage box adds that scope and availability may change.
+  Today: recording authorization decisions independently of message evidence, and
+  extending integrity verification to MQTT decision records and their associated
+  policy state.
+- **Under consideration**: non-binding ideas. The site lists none today.
+
+**Not promised** (under evaluation only, decided 2026-10-11): an
+automatic "smallest safe change" suggestion, and an automated retest or regression of a
+policy change before it is applied.
+
+**Not planned:** any organisational approval workflow.
 
 **Commercial statements (owner decision of 7 November 2026).** The site offers no
 price, edition, licence tier, shop, support package, SLA, consulting or validation
@@ -123,7 +133,7 @@ Trust → technical depth.**
 | 2 | Why? | `#why` | The three questions the product separates: Outcome / Evidence / Integrity | "Those really are different questions." |
 | 4 | **Demo** | `#demo` | Six-step replay of a real session | "I have now *seen* it." |
 | 5 | **Try it yourself** | `#try` | Four commands, real output, ~5 min | "I can do this before lunch." |
-| 6 | Investigation flow | `#flow` | Find → Understand → Check now → Act safely → Retest, with 3.2 marked | "There is a method here." |
+| 6 | Investigation flow | `#flow` | Find → Understand → Check now → Act safely → Retest, with work in development marked | "There is a method here." |
 | 7 | Trust & limits | `#trust` | Integrity scope, what it does not cover, licensing | "They told me the boundaries." |
 | 8 | Technical depth | `#technical` | Policy model, endpoints, clients, API, deeper links | "I know where the detail is." |
 | 9 | FAQ | `#faq` | Access-control-first questions; GxP answered but not leading | — |
@@ -149,7 +159,7 @@ line. Net −5.2 kB on the homepage, with one fewer section and eight fewer `h3`
 
 ### Constraints
 - Must show only verified 3.1.x behaviour.
-- Must not simulate a 3.2 capability.
+- Must not simulate a capability that is not released.
 - Must work without hover, without a pointer, and with reduced motion.
 - Must be indexable — so, DOM text, not a video or a canvas.
 - No TrailMQ instance is reachable from this build, so the content is a **replay of the

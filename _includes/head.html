@@ -118,7 +118,7 @@
   "softwareVersion": {{ site.product_version | jsonify }},
   "url": {{ site.url | jsonify }},
   "image": {{ logo_image | jsonify }},
-  "description": "Self-hosted MQTT broker that enforces role and topic access policy and records attributable allow and deny decisions for later review.",
+  "description": "Self-hosted MQTT broker that enforces role and topic access policy and records each refusal with actor, topic and reason for later review.",
   "author": { "@id": {{ site.url | append: '/#owner' | jsonify }} },
   "publisher": { "@id": {{ site.url | append: '/#owner' | jsonify }} },
   "downloadUrl": "https://github.com/RainerGewalt/TrailMQ",

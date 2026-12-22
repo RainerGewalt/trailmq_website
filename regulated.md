@@ -6,8 +6,8 @@ crumb: "Regulated environments"
 description: "What TrailMQ contributes to a regulated assessment, where it stops, and which guides cover the underlying questions."
 subtitle: "TrailMQ is a technical control, not a compliance outcome. This page states its boundaries and points to the guides that cover the rest."
 permalink: /regulated/
-updated: September 2026
-last_modified_at: 2026-09-15
+updated: December 2026
+last_modified_at: 2026-12-22
 faq:
   - q: "Does TrailMQ make a system compliant?"
     a: "No. TrailMQ provides technical controls and reviewable records that can support an assessment. Validation, risk assessment and procedural controls remain the responsibility of the regulated organisation. TrailMQ is not a certification, not WORM storage, not an Annex 11 package and not a 21 CFR Part 11 package."
@@ -41,8 +41,9 @@ context, not conformity.
 ## What TrailMQ contributes
 
 Two independent authorization gates, with unconfigured namespaces closed until a
-rule opens them. Attributable allow and deny records carrying actor, role, client
-id, action, topic, time, outcome and reason. Sign-ins, administrative changes and
+rule opens them. An attributable record of every refusal, carrying actor, role, client
+id, action, topic, time, outcome and reason, and of allowed publishes where message
+evidence is enabled for the topic. Sign-ins, administrative changes and
 policy or topic-rule changes recorded as system and action entries. And a
 hash-linked integrity chain over those entries that reports its own scope,
 including what it excludes.
@@ -69,12 +70,14 @@ custody.
 
 If your requirement is a tamper-checked record of every individual MQTT
 decision, TrailMQ {{ site.product_version }} does not provide that today.
-Extending integrity coverage over MQTT decision records is planned for 3.2 and
-is not available now.
+Extending integrity verification to MQTT decision records is in development and
+is not available now. Scope and availability may change.
 
-Two further boundaries worth knowing during evaluation. The public package is
+Three further boundaries worth knowing during evaluation. The public package is
 for **local, non-production evaluation**; demo certificates and generated users
-are not deployment-ready. And **configuration sync uses merge semantics**, so
+are not deployment-ready. Safety-related functions, life-safety systems and emergency
+control are [excluded without exception]({{ '/license/#intended-purpose-and-excluded-uses' | relative_url }}).
+And **configuration sync uses merge semantics**, so
 removing a user from `config.yaml` does not revoke a user already persisted in
 the runtime database — follow the documented offboarding path.
 

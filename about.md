@@ -4,10 +4,10 @@ title: About TrailMQ
 seo_title: "About TrailMQ · MQTT Access Control & Decision Records"
 crumb: About
 description: "What TrailMQ is, why it exists, and who runs the project."
-subtitle: "A self-hosted MQTT broker that enforces access policy and records who was allowed or denied, on which topic, and why."
+subtitle: "A self-hosted MQTT broker that enforces access policy and records who was denied, on which topic, and why."
 permalink: /about/
-updated: November 2026
-last_modified_at: 2026-11-07
+updated: December 2026
+last_modified_at: 2026-12-22
 ---
 
 {%- comment -%}
@@ -24,9 +24,10 @@ TrailMQ is an MQTT broker. Standard clients — `mosquitto`, `paho-mqtt`,
 WebSocket, with no SDK, proxy or sidecar.
 
 Two things happen at that boundary. Every publish and subscribe must pass both
-the role's permission and a topic rule that brings the path into scope. And the
-resulting decision is recorded as it is made, with the actor, role, client id,
-topic, outcome and, for a refusal, a reason in prose.
+the role's permission and a topic rule that brings the path into scope. And a
+refusal is recorded as it is made, with the actor, role, client id, topic,
+outcome and a reason in prose; an allowed publish is recorded where message
+evidence is enabled for its topic.
 
 ## Why it exists
 

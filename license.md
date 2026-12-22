@@ -5,9 +5,9 @@ seo_title: "TrailMQ Proprietary Evaluation License & Usage"
 crumb: License
 description: Plain-English TrailMQ evaluation license summary covering permitted local non-production use, restrictions and the current status of production licensing.
 subtitle: TrailMQ is distributed under a proprietary evaluation license. The public package is free for local, non-production technical evaluation within the binding license terms.
-updated: November 2026
+updated: December 2026
 permalink: /license/
-last_modified_at: 2026-11-07
+last_modified_at: 2026-12-22
 ---
 
 <div class="callout callout--accent">
@@ -19,12 +19,29 @@ last_modified_at: 2026-11-07
 
 | Usage type | License |
 |------------|---------|
-| Personal learning and local demos | Permitted under the evaluation license |
-| Local, non-production technical evaluation | Permitted under the evaluation license |
-| Internal demonstrations | Permitted under the evaluation license |
-| Production, commercial or customer-facing use | Separate written agreement required |
+| Personal learning and local experimentation | Permitted under the evaluation license |
+| Non-production technical evaluation, including a proof of concept | Permitted under the evaluation license |
+| Demonstrating TrailMQ internally or to a prospective customer or partner | Permitted under the evaluation license |
+| Production use | Requires a separately assessed TrailMQ production offering and written agreement |
+| Commercial or customer-facing services | Separate written agreement required |
 | Managed hosting or offering TrailMQ as a service | Separate written agreement required |
 | Redistribution, sale or sublicensing | Not permitted without a separate agreement |
+| Safety-related, life-safety or emergency-control use | **Excluded without exception** |
+
+There is no production offering today.
+
+## Intended purpose and excluded uses
+
+Section 2 of the license, word for word:
+
+<div class="callout callout--accent">
+  <span class="callout__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg></span>
+  <div><blockquote>
+    <p>TrailMQ Evaluation Preview is intended solely for local, non-production technical evaluation. It is not intended for production operation, safety-related functions, life-safety systems, emergency control, or use where failure could directly result in injury, physical damage, or interruption of critical operations. Production use requires a separately assessed TrailMQ production offering and written agreement.</p>
+    <p>This is a statement of intended purpose, not only a limit on permission. No part of this repository, its documentation, its scenarios, its screenshots, or any other TrailMQ publication should be read as a representation that the Evaluation Preview is suitable for controlling, protecting, supervising, or interlocking a physical process, a machine, a vehicle, a building system, or any operation in which people or property can come to harm.</p>
+    <p><strong>The safety-related exclusion in this section is absolute.</strong> Unlike the restrictions in section 3, it is not lifted by a commercial agreement for the Evaluation Preview; a safety-related deployment would require a different product, separately assessed for that purpose.</p>
+  </blockquote></div>
+</div>
 
 The backend and frontend are delivered as proprietary Docker images. Their source is not included in the public distribution.
 
@@ -35,7 +52,7 @@ The TrailMQ {{ site.product_version }} public distribution provides a self-hoste
 **Backend**
 - MQTT broker with TLS (port 8883) and WebSocket transport
 - Two-gate role plus namespace/topic policy enforcement
-- Attributed MQTT decision records for allowed operations and refusals
+- Attributed MQTT decision records for refusals, and for allowed publishes where message evidence is enabled
 - A separate hash-linked system/action chain with an explicit validation scope
 - Authenticated evaluation users and roles
 - Connected client visibility
@@ -60,7 +77,7 @@ The evaluation package is intended for local, non-production technical evaluatio
 
 Today the evaluation license is the only license, and it permits local, non-production evaluation. There is no production licence offer, no price list, no edition and no service commitment, and none is implied by this page.
 
-How developers may use TrailMQ beyond evaluation is an open question for the project, to be answered after the 3.2 release. If you would use TrailMQ in a project of your own, say what you would build and what stops you today, in an [evaluation report](https://github.com/RainerGewalt/TrailMQ/issues/new?template=evaluation-report.yml){:target="_blank" rel="noopener"} (a public GitHub issue) or by email to [contact@trailmq.com](mailto:contact@trailmq.com). Those answers shape that decision. They do not change your rights, and no SLA, support package, validation deliverable or production right is granted by the public evaluation license or by this website summary.
+How developers may use TrailMQ beyond evaluation is an open question for the project. If you would use TrailMQ in a project of your own, say what you would build and what stops you today, in an [evaluation report](https://github.com/RainerGewalt/TrailMQ/issues/new?template=evaluation-report.yml){:target="_blank" rel="noopener"} (a public GitHub issue) or by email to [contact@trailmq.com](mailto:contact@trailmq.com). Those answers shape that decision. They do not change your rights, and no SLA, support package, validation deliverable or production right is granted by the public evaluation license or by this website summary.
 
 ## Support
 
@@ -83,7 +100,7 @@ The public package answers technical-fit questions locally, before anyone has to
 
 <div class="doc-cta">
   <h3>Would you use TrailMQ in your own project?</h3>
-  <p>Tell us what you would build and what stops you today. Your answer shapes how the project opens up; it does not change your rights.</p>
+  <p>Tell us what you would build and what stops you today. Your answer informs that decision; it does not change your rights.</p>
   <div class="actions">
     <a href="https://github.com/RainerGewalt/TrailMQ/issues/new?template=evaluation-report.yml" target="_blank" rel="noopener" class="btn btn--primary">Write an evaluation report</a>
     <a href="mailto:contact@trailmq.com" class="btn btn--outline" style="color:#fff;border-color:rgba(255,255,255,0.3)">contact@trailmq.com</a>
