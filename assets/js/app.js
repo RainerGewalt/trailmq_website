@@ -87,7 +87,7 @@
   function scheduleHashSync(delay) {
     window.setTimeout(syncHashTarget, delay);
   }
-  document.querySelectorAll('.section .section__head, .feat-grid, .cards, .code-block, .table-wrap, .aud-grid, .std-grid, .qs-grid, .faq, .closing-quote, .flow, .gates, .tech-grid, .demo-proof').forEach(function (el) {
+  document.querySelectorAll('.section .section__head, .cards, .code-block, .qs-grid, .faq, .closing-quote, .flow, .gates, .tech-grid, .demo-proof').forEach(function (el) {
     el.classList.add('reveal');
     revealEls.push(el);
   });
