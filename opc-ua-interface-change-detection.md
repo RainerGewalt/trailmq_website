@@ -7,7 +7,7 @@ description: "After a firmware or project update an OPC UA server can come back 
 subtitle: "A server that restarts after an update can offer a different address space. A client that simply reconnects keeps no record of the difference."
 permalink: /opc-ua-interface-change-detection/
 updated: December 2026
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-22
 faq:
   - q: "Why does comparing NodeIds before and after a restart report false changes?"
     a: "A server may give a namespace a different index after a restart; only the namespace URI is stable. The same variable can be ns=2 before and ns=3 after. A useful comparison works on the namespace URI and the path of each variable, with its node class and data type."
@@ -16,7 +16,7 @@ faq:
   - q: "Does TrailSource write to the OPC UA server?"
     a: "No. It never calls Write, Call, AddNodes, DeleteNodes or HistoryUpdate, and no setting makes it do so."
   - q: "Is there a single diff command with an exit code for CI?"
-    a: "Not in the published release 0.1.4. There the comparison happens while the adapter runs and is recorded in its journal and report. This page shows that run."
+    a: "Not in the published releases up to 0.1.5. There the comparison happens while the adapter runs and is recorded in its journal and report. This page shows that run."
 ---
 
 [TrailSource](https://github.com/RainerGewalt/trailsource) is a read-only OPC UA
@@ -25,7 +25,7 @@ reconnect, and the begin and end of every connection gap. It is open source
 (Apache-2.0).
 
 **What it does not do:** it does not compare NodeSet2 files, it does not subscribe to
-model change events, and release 0.1.4 has no stand-alone `diff` command. The
+model change events, and no release up to 0.1.5 has a stand-alone `diff` command. The
 comparison below happens during a run of the adapter and needs a clone of the tagged
 release, Go, Python and a local MQTT broker. If that is more than you want, see
 [When to use something else](#when-to-use-something-else).
