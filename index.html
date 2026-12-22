@@ -4,7 +4,7 @@ title: "MQTT Access Control: Know Why a Publish Was Denied"
 seo_title: "MQTT Access Control: Know Why a Publish Was Denied · TrailMQ"
 description: "Self-hosted MQTT broker for developers: enforce role and topic access policy and see who was allowed or denied, on which topic, and why. Replay a real denial."
 author: Florian Przybylak
-last_modified_at: 2026-11-07
+last_modified_at: 2026-12-22
 demo: true
 faq:
   - q: "Why was my MQTT publish denied?"
@@ -279,12 +279,12 @@ cd TrailMQ
     </ol>
 
     <div class="planned">
-      <h3 class="planned__h">Planned for 3.2 — not available today</h3>
+      <h3 class="planned__h">In development — not available today</h3>
       <ul>
-        <li>A record of every authorization decision — including allowed subscribes and publishes on topics without message evidence</li>
-        <li>Integrity coverage over MQTT decision records, each bound to the policy state that produced it</li>
+        <li>Recording authorization decisions independently of message evidence</li>
+        <li>Extending integrity verification to MQTT decision records and their associated policy state</li>
       </ul>
-      <p class="planned__note">Listed so the direction is visible, not so it can be mistaken for a feature. Nothing in this box ships in {{ site.product_version }}, and no organisational approval step is automated in any planned version.</p>
+      <p class="planned__note">Scope and availability may change. Listed so the direction is visible, not so it can be mistaken for a feature. Nothing in this box ships in {{ site.product_version }}, and no organisational approval step is automated.</p>
     </div>
   </div>
 </section>

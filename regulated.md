@@ -6,8 +6,8 @@ crumb: "Regulated environments"
 description: "What TrailMQ contributes to a regulated assessment, where it stops, and which guides cover the underlying questions."
 subtitle: "TrailMQ is a technical control, not a compliance outcome. This page states its boundaries and points to the guides that cover the rest."
 permalink: /regulated/
-updated: September 2026
-last_modified_at: 2026-09-15
+updated: December 2026
+last_modified_at: 2026-12-22
 faq:
   - q: "Does TrailMQ make a system compliant?"
     a: "No. TrailMQ provides technical controls and reviewable records that can support an assessment. Validation, risk assessment and procedural controls remain the responsibility of the regulated organisation. TrailMQ is not a certification, not WORM storage, not an Annex 11 package and not a 21 CFR Part 11 package."
@@ -69,8 +69,8 @@ custody.
 
 If your requirement is a tamper-checked record of every individual MQTT
 decision, TrailMQ {{ site.product_version }} does not provide that today.
-Extending integrity coverage over MQTT decision records is planned for 3.2 and
-is not available now.
+Extending integrity verification to MQTT decision records is in development and
+is not available now. Scope and availability may change.
 
 Two further boundaries worth knowing during evaluation. The public package is
 for **local, non-production evaluation**; demo certificates and generated users

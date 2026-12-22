@@ -60,7 +60,7 @@ The evaluation package is intended for local, non-production technical evaluatio
 
 Today the evaluation license is the only license, and it permits local, non-production evaluation. There is no production licence offer, no price list, no edition and no service commitment, and none is implied by this page.
 
-How developers may use TrailMQ beyond evaluation is an open question for the project, to be answered after the 3.2 release. If you would use TrailMQ in a project of your own, say what you would build and what stops you today, in an [evaluation report](https://github.com/RainerGewalt/TrailMQ/issues/new?template=evaluation-report.yml){:target="_blank" rel="noopener"} (a public GitHub issue) or by email to [contact@trailmq.com](mailto:contact@trailmq.com). Those answers shape that decision. They do not change your rights, and no SLA, support package, validation deliverable or production right is granted by the public evaluation license or by this website summary.
+How developers may use TrailMQ beyond evaluation is an open question for the project. If you would use TrailMQ in a project of your own, say what you would build and what stops you today, in an [evaluation report](https://github.com/RainerGewalt/TrailMQ/issues/new?template=evaluation-report.yml){:target="_blank" rel="noopener"} (a public GitHub issue) or by email to [contact@trailmq.com](mailto:contact@trailmq.com). Those answers shape that decision. They do not change your rights, and no SLA, support package, validation deliverable or production right is granted by the public evaluation license or by this website summary.
 
 ## Support
 
@@ -83,7 +83,7 @@ The public package answers technical-fit questions locally, before anyone has to
 
 <div class="doc-cta">
   <h3>Would you use TrailMQ in your own project?</h3>
-  <p>Tell us what you would build and what stops you today. Your answer shapes how the project opens up; it does not change your rights.</p>
+  <p>Tell us what you would build and what stops you today. Your answer informs that decision; it does not change your rights.</p>
   <div class="actions">
     <a href="https://github.com/RainerGewalt/TrailMQ/issues/new?template=evaluation-report.yml" target="_blank" rel="noopener" class="btn btn--primary">Write an evaluation report</a>
     <a href="mailto:contact@trailmq.com" class="btn btn--outline" style="color:#fff;border-color:rgba(255,255,255,0.3)">contact@trailmq.com</a>
