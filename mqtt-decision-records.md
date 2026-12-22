@@ -27,7 +27,7 @@ for different readers, and only one of them survives review.
 
 ## Three different artefacts, routinely conflated
 
-| | Broker log | Access log | Decision record |
+| <span class="visually-hidden">Aspect</span> | Broker log | Access log | Decision record |
 | --- | --- | --- | --- |
 | Written for | an operator debugging now | capacity and connection tracking | someone reconstructing an event later |
 | Typical content | connects, disconnects, errors | who connected, when, from where | what was decided, for whom, on which topic, why |

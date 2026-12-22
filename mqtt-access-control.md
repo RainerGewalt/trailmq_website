@@ -32,7 +32,7 @@ it commonly goes wrong, and how TrailMQ implements it.
 These are different checks at different times, and confusing them is the most common
 source of wasted debugging time.
 
-| | Authentication | Authorization / access control |
+| <span class="visually-hidden">Aspect</span> | Authentication | Authorization / access control |
 | --- | --- | --- |
 | Question | Who are you? | What may you do? |
 | Evaluated | Once, at `CONNECT` | On every `PUBLISH` and `SUBSCRIBE` |

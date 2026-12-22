@@ -194,6 +194,17 @@ main:focus { outline: none; }
 }
 .skip-link:focus { transform: translate(-50%, 0); }
 
+/* For assistive technology only, e.g. the label of a table's first column. */
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* ---- Layout primitives ---- */
 .wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gut); }
 .wrap--narrow { max-width: var(--maxw-narrow); }
