@@ -15,8 +15,14 @@
     >
   </div>
 
+  {%- comment -%}
+    One navigation landmark for the whole tree. Each section used to be a
+    <nav> of its own: seven landmarks with the same name on every wiki page.
+  {%- endcomment %}
+  <nav aria-label="Wiki">
+
   <!-- Overview link -->
-  <nav class="sidebar-section">
+  <div class="sidebar-section">
     <div class="sidebar-title">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
@@ -35,13 +41,13 @@
         </a>
       </li>
     </ul>
-  </nav>
+  </div>
 
   <!-- Category navigation from wiki_nav.yml -->
   {% if site.data.wiki_nav %}
     {% for item in site.data.wiki_nav %}
       {% unless item.url == '/wiki/' or item.url == '/wiki/glossary/' %}
-      <nav class="sidebar-section" data-nav-group>
+      <div class="sidebar-section" data-nav-group>
         <div class="sidebar-title">
           {% if item.icon %}
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -62,13 +68,13 @@
           {% endfor %}
         </ul>
         {% endif %}
-      </nav>
+      </div>
       {% endunless %}
     {% endfor %}
   {% endif %}
 
   <!-- Glossary -->
-  <nav class="sidebar-section">
+  <div class="sidebar-section">
     <ul class="sidebar-nav">
       <li>
         <a href="{{ '/wiki/glossary/' | relative_url }}"
@@ -81,10 +87,10 @@
         </a>
       </li>
     </ul>
-  </nav>
+  </div>
 
   <!-- Back to main site -->
-  <nav class="sidebar-section">
+  <div class="sidebar-section">
     <div class="sidebar-title">TrailMQ</div>
     <ul class="sidebar-nav">
       <li>
@@ -112,6 +118,8 @@
         </a>
       </li>
     </ul>
+  </div>
+
   </nav>
 
 </aside>

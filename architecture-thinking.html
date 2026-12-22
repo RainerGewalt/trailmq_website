@@ -7,6 +7,8 @@ permalink: /architecture-thinking/
 last_modified_at: 2026-10-27
 ---
 
+<main id="top" tabindex="-1" class="arch-main">
+
 <!-- HERO -->
 <section class="arch-hero">
   <div class="wrap arch-hero__in">
@@ -26,8 +28,6 @@ last_modified_at: 2026-10-27
   </div>
 </section>
 
-<main id="top" tabindex="-1" class="arch-main">
-
   <div class="wrap arch-intro">
 
   <p class="wiki-callout accent" style="margin-bottom:2.2rem">
@@ -41,11 +41,11 @@ last_modified_at: 2026-10-27
       <div class="arch-controls__row">
         <span class="arch-controls__label" id="perspLabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Perspective</span>
         <div class="seg" id="perspSeg" role="tablist" aria-labelledby="perspLabel">
-          <button role="tab" id="tab-proximity" aria-controls="panel-proximity" aria-selected="true" tabindex="0" data-persp="proximity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Proximity</button>
-          <button role="tab" id="tab-time" aria-controls="panel-time" aria-selected="false" tabindex="-1" data-persp="time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Time</button>
-          <button role="tab" id="tab-alcoa" aria-controls="panel-alcoa" aria-selected="false" tabindex="-1" data-persp="alcoa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> ALCOA++</button>
-          <button role="tab" id="tab-gates" aria-controls="panel-gates" aria-selected="false" tabindex="-1" data-persp="gates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21V5l9-2 9 2v16M3 11h18M9 21V9m6 12V9"/></svg> Gates</button>
-          <button role="tab" id="tab-scenario" aria-controls="panel-scenario" aria-selected="false" tabindex="-1" data-persp="scenario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m13 2-1 9h7l-8 11 1-9H5z"/></svg> Scenario</button>
+          <button type="button" role="tab" id="tab-proximity" aria-controls="panel-proximity" aria-selected="true" tabindex="0" data-persp="proximity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Proximity</button>
+          <button type="button" role="tab" id="tab-time" aria-controls="panel-time" aria-selected="false" tabindex="-1" data-persp="time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Time</button>
+          <button type="button" role="tab" id="tab-alcoa" aria-controls="panel-alcoa" aria-selected="false" tabindex="-1" data-persp="alcoa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> ALCOA++</button>
+          <button type="button" role="tab" id="tab-gates" aria-controls="panel-gates" aria-selected="false" tabindex="-1" data-persp="gates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21V5l9-2 9 2v16M3 11h18M9 21V9m6 12V9"/></svg> Gates</button>
+          <button type="button" role="tab" id="tab-scenario" aria-controls="panel-scenario" aria-selected="false" tabindex="-1" data-persp="scenario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m13 2-1 9h7l-8 11 1-9H5z"/></svg> Scenario</button>
         </div>
       </div>
       <div class="arch-controls__row" id="layerRow">
