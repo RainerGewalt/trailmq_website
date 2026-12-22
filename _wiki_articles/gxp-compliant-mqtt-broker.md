@@ -4,7 +4,7 @@ title: "Can an MQTT broker be GxP compliant?"
 seo_title: "Can an MQTT Broker Be GxP Compliant? | TrailMQ"
 description: "Yes, MQTT can be used in a GxP system—but a broker is not compliant by itself. Learn what data integrity, audit trails and validation must cover."
 date: 2026-04-30
-last_modified_at: 2026-08-12
+last_modified_at: 2026-12-22
 category: "Foundations"
 tags:
   - MQTT
@@ -217,7 +217,7 @@ It emerges from controlled, explainable system behavior.
 
 TrailMQ is a self-hosted MQTT broker designed for this gap. Standard MQTT clients connect to it directly over TLS or WebSocket.
 
-In TrailMQ {{ site.product_version }}, each action must pass the identity's role permission and the namespace/topic rule. Allowed operations and refusals are stored in a dedicated MQTT decision store with identity, client, action, topic, outcome and a canonical denial reason.
+In TrailMQ {{ site.product_version }}, each action must pass the identity's role permission and the namespace/topic rule. Every refusal is stored in a dedicated MQTT decision store with identity, client, action, topic, outcome and a canonical denial reason. An allowed publish is stored there where message evidence is enabled for its topic rule; an allowed subscribe is counted, not recorded.
 
 The purpose is to make message behavior reviewable:
 

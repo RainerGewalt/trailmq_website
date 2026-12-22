@@ -1,6 +1,6 @@
 # TrailMQ and the Trail tools
 
-> TrailMQ is a self-hosted MQTT broker for developers that enforces role and topic access policy and records why each publish or subscribe was allowed or denied. Next to it there are three small, independent open-source tools (Apache-2.0): TrailSource, TrailTransfer and Trail Evidence. Everything is built and maintained by one person, Florian Przybylak. Status of all tools: evaluation, tested by their author only.
+> TrailMQ is a self-hosted MQTT broker for developers that enforces role and topic access policy and records why a publish or subscribe was denied. An allowed publish is recorded where message evidence is enabled for its topic rule. Next to it there are three small, independent open-source tools (Apache-2.0): TrailSource, TrailTransfer and Trail Evidence. Everything is built and maintained by one person, Florian Przybylak. Status of all tools: evaluation, tested by their author only.
 
 Names are written exactly like this: TrailMQ, TrailSource, TrailTransfer, Trail Evidence (two words; repository `trail-evidence`).
 

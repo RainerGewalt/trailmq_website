@@ -5,9 +5,9 @@ seo_title: "TrailMQ Proprietary Evaluation License & Usage"
 crumb: License
 description: Plain-English TrailMQ evaluation license summary covering permitted local non-production use, restrictions and the current status of production licensing.
 subtitle: TrailMQ is distributed under a proprietary evaluation license. The public package is free for local, non-production technical evaluation within the binding license terms.
-updated: November 2026
+updated: December 2026
 permalink: /license/
-last_modified_at: 2026-11-07
+last_modified_at: 2026-12-22
 ---
 
 <div class="callout callout--accent">
@@ -35,7 +35,7 @@ The TrailMQ {{ site.product_version }} public distribution provides a self-hoste
 **Backend**
 - MQTT broker with TLS (port 8883) and WebSocket transport
 - Two-gate role plus namespace/topic policy enforcement
-- Attributed MQTT decision records for allowed operations and refusals
+- Attributed MQTT decision records for refusals, and for allowed publishes where message evidence is enabled
 - A separate hash-linked system/action chain with an explicit validation scope
 - Authenticated evaluation users and roles
 - Connected client visibility
