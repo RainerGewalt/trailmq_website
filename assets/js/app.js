@@ -63,15 +63,25 @@
     });
     pending.forEach(reveal);
   }
+  // Arriving on "#section": the page still shifts while it settles (fonts,
+  // the demo collapsing into tabs), so the target is put back in place a few
+  // times. Two rules keep that from being felt:
+  //  - the browser does the placing, so scroll-padding-top and the target's
+  //    own scroll-margin-top apply and a re-sync lands where the jump did;
+  //  - it stops for good once the reader touches the page. A late re-sync
+  //    (the last one waits for every image) must not pull them back.
+  var readerActed = false;
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (type) {
+    window.addEventListener(type, function () { readerActed = true; }, { passive: true, once: true });
+  });
   function syncHashTarget() {
+    if (readerActed) return;
     if (!window.location.hash || window.location.hash.length < 2) return;
     var id = window.location.hash.slice(1);
     try { id = decodeURIComponent(id); } catch (e) {}
     var target = document.getElementById(id);
     if (!target) return;
-    var pad = parseFloat(window.getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-    var top = target.getBoundingClientRect().top + window.pageYOffset - pad;
-    window.scrollTo(0, top);
+    target.scrollIntoView();
     window.setTimeout(revealVisibleNow, 80);
   }
   function scheduleHashSync(delay) {
@@ -103,43 +113,54 @@
     revealEls.forEach(reveal);
   }
 
-  // Active nav link on scroll (homepage section spy)
+  // Active nav link on scroll. Only links that point at a section of the page
+  // being read take part, which in practice means the homepage. Everywhere
+  // else the header marks the current page in the markup, and that mark must
+  // survive a heading that happens to share an id with a homepage section.
+  var here = window.location;
+  var spyLinks = Array.prototype.slice.call(document.querySelectorAll('.nav__links a'))
+    .filter(function (a) { return a.hash && a.host === here.host && a.pathname === here.pathname; });
   var sections = ['why', 'demo', 'try', 'flow', 'trust', 'technical', 'faq']
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav__links a'));
-  if ('IntersectionObserver' in window && sections.length) {
+  if ('IntersectionObserver' in window && sections.length && spyLinks.length) {
+    var inBand = {};
     var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          var id = e.target.id;
-          navLinks.forEach(function (a) {
-            var href = a.getAttribute('href') || '';
-            a.classList.toggle('active', href.indexOf('#' + id) !== -1);
-          });
-        }
+      entries.forEach(function (e) { inBand[e.target.id] = e.isIntersecting; });
+      // The band is a thin strip across the middle of the viewport, so at most
+      // two neighbouring sections touch it and the later one wins. When none
+      // does (hero, closing section, footer) no link is marked.
+      var current = '';
+      sections.forEach(function (s) { if (inBand[s.id]) current = s.id; });
+      spyLinks.forEach(function (a) {
+        a.classList.toggle('active', current !== '' && a.hash === '#' + current);
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     sections.forEach(function (s) { spy.observe(s); });
   }
 
-  // Smooth scroll for same-page anchors
+  // In-page links ("/#demo", "#top") are left to the browser. It scrolls
+  // smoothly (scroll-behavior in the stylesheet, switched off there for
+  // reduced motion), clears the fixed header (scroll-padding-top), puts the
+  // jump in the address bar and the history, and moves keyboard focus to the
+  // target, which is what makes the skip link work. The one case it gets
+  // wrong is an address that carries a query string, such as a campaign link:
+  // "/#demo" then differs from the current URL by more than the fragment and
+  // the click reloads the page. That case is turned back into a fragment jump.
   document.querySelectorAll('a[href*="#"]').forEach(function (anchor) {
     anchor.addEventListener('click', function (e) {
-      var href = this.getAttribute('href') || '';
-      var hashIndex = href.indexOf('#');
-      if (hashIndex === -1) return;
-      var id = href.slice(hashIndex + 1);
-      // Only handle if the target exists on this page and link is same-page
-      var isSamePage = href.charAt(0) === '#' ||
-        href.indexOf(window.location.pathname + '#') !== -1;
-      if (!isSamePage || !id) return;
-      var target = document.getElementById(id);
-      if (target) {
-        e.preventDefault();
-        // Honour prefers-reduced-motion here too, not only for the reveals.
-        target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
-      }
+      if (e.defaultPrevented || e.button !== 0 ||
+          e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (anchor.target && anchor.target !== '_self') return;
+      if (!anchor.hash || anchor.host !== here.host ||
+          anchor.pathname !== here.pathname || anchor.search === here.search) return;
+      var id = anchor.hash.slice(1);
+      try { id = decodeURIComponent(id); } catch (err) {}
+      if (!document.getElementById(id)) return;
+      e.preventDefault();
+      // assign(), not location.hash: setting an unchanged hash does nothing,
+      // and a second click on the same link should scroll back to the target.
+      here.assign(here.pathname + here.search + anchor.hash);
     });
   });
 
