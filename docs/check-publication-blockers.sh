@@ -87,6 +87,22 @@ else
   echo "ok       imprint listed in sitemap"
 fi
 
+# 5 — resized image copies must be made from the pictures that are in the
+#     repository now. A cover or product screenshot replaced without re-running
+#     the generator leaves most visitors looking at the old picture; for a
+#     screenshot that is a statement about the product nobody reviewed.
+#     A new image without copies is not a blocker: it is served at full size.
+if [ -x ./generate_image_variants.sh ]; then
+  if variants=$(./generate_image_variants.sh --check 2>&1); then
+    echo "ok       resized image copies match their sources"
+  else
+    echo "BLOCKED  resized image copies are out of date"
+    printf '%s\n' "$variants" | grep -E '^(stale|broken) ' | while IFS= read -r l; do note "$l"; done
+    note "run ./generate_image_variants.sh and commit the result"
+    fail=1
+  fi
+fi
+
 echo
 if [ "$fail" -ne 0 ]; then
   echo "DO NOT PUBLISH — resolve the items above and re-run."

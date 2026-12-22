@@ -27,9 +27,19 @@ layout: wiki-base
       the browser reserve the box before the bytes arrive (no layout shift),
       and fetchpriority pulls it out of the default low-priority queue.
       All covers are authored at 1536x1024.
+
+      srcset offers the resized copies from ./generate_image_variants.sh, so a
+      phone no longer downloads the 1536px original. sizes mirrors the layout
+      in wiki.css: one column up to 860px, then the article column next to
+      the sidebar, which stops growing at the 1280px shell.
     {%- endcomment -%}
+    {%- capture cover_srcset -%}{% include srcset.html src=page.image %}{%- endcapture %}
     <img
       src="{{ page.image | relative_url }}"
+      {%- if cover_srcset != "" %}
+      srcset="{{ cover_srcset }}"
+      sizes="(max-width: 860px) 92vw, (max-width: 1280px) calc(88vw - 250px), 870px"
+      {%- endif %}
       alt="{{ page.image_alt | default: page.title }}"
       class="article-header__cover"
       width="1536"
@@ -124,7 +134,12 @@ layout: wiki-base
     {% for article in related limit: 3 %}
     <article class="concept-card">
       {% if article.image %}
-      <img src="{{ article.image | relative_url }}" alt="{{ article.image_alt | default: article.title }}" class="concept-card__cover" width="1536" height="1024" loading="lazy" decoding="async">
+      {%- comment -%}
+        A card shows the cover at most 440px wide, so the two smallest copies
+        are enough even on a high-density phone (max=800).
+      {%- endcomment -%}
+      {%- capture card_srcset -%}{% include srcset.html src=article.image max=800 %}{%- endcapture %}
+      <img src="{{ article.image | relative_url }}"{% if card_srcset != "" %} srcset="{{ card_srcset }}" sizes="(max-width: 599px) 92vw, 390px"{% endif %} alt="{{ article.image_alt | default: article.title }}" class="concept-card__cover" width="1536" height="1024" loading="lazy" decoding="async">
       {% else %}
       <div class="concept-card__cover--placeholder">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
