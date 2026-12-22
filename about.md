@@ -4,10 +4,10 @@ title: About TrailMQ
 seo_title: "About TrailMQ · MQTT Access Control & Decision Records"
 crumb: About
 description: "What TrailMQ is, why it exists, and who runs the project."
-subtitle: "A self-hosted MQTT broker that enforces access policy and records who was allowed or denied, on which topic, and why."
+subtitle: "A self-hosted MQTT broker that enforces access policy and records who was denied, on which topic, and why."
 permalink: /about/
-updated: November 2026
-last_modified_at: 2026-11-07
+updated: December 2026
+last_modified_at: 2026-12-22
 ---
 
 {%- comment -%}

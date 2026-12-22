@@ -3,7 +3,7 @@ layout: wiki-article
 title: "IIoT GMP basics – why data flow alone is not enough"
 description: "Why IIoT systems in regulated environments need traceability, validation and lifecycle control beyond basic connectivity."
 date: 2026-01-08
-last_modified_at: 2026-08-01
+last_modified_at: 2026-12-22
 category: "Foundations"
 tags:
   - IIoT
@@ -26,7 +26,7 @@ Data integrity is not optional.
 GMP requires more than dashboards:
 
 * documented data paths
-* immutable audit trails
+* tamper-evident audit trails
 * validation of system behavior
 * controlled retention and access
 

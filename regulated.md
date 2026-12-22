@@ -41,8 +41,9 @@ context, not conformity.
 ## What TrailMQ contributes
 
 Two independent authorization gates, with unconfigured namespaces closed until a
-rule opens them. Attributable allow and deny records carrying actor, role, client
-id, action, topic, time, outcome and reason. Sign-ins, administrative changes and
+rule opens them. An attributable record of every refusal, carrying actor, role, client
+id, action, topic, time, outcome and reason, and of allowed publishes where message
+evidence is enabled for the topic. Sign-ins, administrative changes and
 policy or topic-rule changes recorded as system and action entries. And a
 hash-linked integrity chain over those entries that reports its own scope,
 including what it excludes.

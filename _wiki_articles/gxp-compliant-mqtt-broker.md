@@ -222,10 +222,9 @@ In TrailMQ {{ site.product_version }}, each action must pass the identity's role
 The purpose is to make message behavior reviewable:
 
 Who connected.
-Who published.
-Who subscribed.
-Why something was allowed.
-Why something was blocked.
+Whose publish or subscribe was refused.
+Why it was refused.
+Which allowed publishes were recorded.
 What changed.
 And which integrity scope applies to the evidence being reviewed.
 
