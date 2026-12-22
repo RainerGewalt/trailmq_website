@@ -8,10 +8,8 @@
 // Accessibility contract (see docs/website-ia-and-flow.md §4):
 //   - no hover is required for anything
 //   - full keyboard operation with the standard tabs pattern
-//   - the upgraded markup is valid as a tab widget: the <ol>/<li> that carry
-//     the steps without the script are made presentational, and a wrapper
-//     inside each item is the tab panel (a list may hold nothing but list
-//     items, and a list item may not take the tabpanel role)
+//   - valid as a tab widget: the <ol>/<li> are made presentational and a
+//     wrapper inside each item is the panel (a list item may not be one)
 //   - the active step is announced through a polite live region
 //   - prefers-reduced-motion disables auto-advance and the cross-fade
 (function () {
