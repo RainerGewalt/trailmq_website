@@ -10,6 +10,15 @@
    party — this is what /cookies/ promises. Both faces are
    variable fonts, so one file covers every weight we use.
    DM Sans and JetBrains Mono are licensed under the SIL OFL 1.1.
+
+   The two DM Sans files hold the weights 400–700 only, the range
+   declared below. As published the family spans 100–1000; a
+   browser never asks a face for a weight outside its declared
+   range, so the rest was 27 KB of every first visit that could
+   not be shown. The optical-size axis is kept. To redo this
+   after updating the family (pip install fonttools brotli):
+     fonttools varLib.instancer dm-sans-latin.woff2 wght=400:700
+   Widening font-weight below needs the full files again.
    ============================================================= */
 @font-face {
   font-family: 'DM Sans';
