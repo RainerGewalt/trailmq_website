@@ -26,7 +26,7 @@ last_modified_at: 2026-12-22
 | Commercial or customer-facing services | Separate written agreement required |
 | Managed hosting or offering TrailMQ as a service | Separate written agreement required |
 | Redistribution, sale or sublicensing | Not permitted without a separate agreement |
-| Safety-related, life-safety or emergency-control use | **Excluded without exception.** A commercial agreement for the Evaluation Preview does not lift this |
+| Safety-related, life-safety or emergency-control use | **Excluded without exception** |
 
 There is no production offering today.
 
@@ -34,24 +34,14 @@ There is no production offering today.
 
 Section 2 of the license, word for word:
 
-> TrailMQ Evaluation Preview is intended solely for local, non-production
-> technical evaluation. It is not intended for production operation,
-> safety-related functions, life-safety systems, emergency control, or use where
-> failure could directly result in injury, physical damage, or interruption of
-> critical operations. Production use requires a separately assessed TrailMQ
-> production offering and written agreement.
->
-> This is a statement of intended purpose, not only a limit on permission. No
-> part of this repository, its documentation, its scenarios, its screenshots, or
-> any other TrailMQ publication should be read as a representation that the
-> Evaluation Preview is suitable for controlling, protecting, supervising, or
-> interlocking a physical process, a machine, a vehicle, a building system, or
-> any operation in which people or property can come to harm.
->
-> The safety-related exclusion in this section is absolute. Unlike the
-> restrictions in section 3, it is not lifted by a commercial agreement for the
-> Evaluation Preview; a safety-related deployment would require a different
-> product, separately assessed for that purpose.
+<div class="callout callout--accent">
+  <span class="callout__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg></span>
+  <div><blockquote>
+    <p>TrailMQ Evaluation Preview is intended solely for local, non-production technical evaluation. It is not intended for production operation, safety-related functions, life-safety systems, emergency control, or use where failure could directly result in injury, physical damage, or interruption of critical operations. Production use requires a separately assessed TrailMQ production offering and written agreement.</p>
+    <p>This is a statement of intended purpose, not only a limit on permission. No part of this repository, its documentation, its scenarios, its screenshots, or any other TrailMQ publication should be read as a representation that the Evaluation Preview is suitable for controlling, protecting, supervising, or interlocking a physical process, a machine, a vehicle, a building system, or any operation in which people or property can come to harm.</p>
+    <p><strong>The safety-related exclusion in this section is absolute.</strong> Unlike the restrictions in section 3, it is not lifted by a commercial agreement for the Evaluation Preview; a safety-related deployment would require a different product, separately assessed for that purpose.</p>
+  </blockquote></div>
+</div>
 
 The backend and frontend are delivered as proprietary Docker images. Their source is not included in the public distribution.
 
