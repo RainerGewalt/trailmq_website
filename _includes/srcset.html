@@ -1,0 +1,22 @@
+{%- comment -%}
+  Prints the value for a srcset attribute: the WebP copies that
+  ./generate_image_variants.sh made of an image, narrowest first.
+
+    src   site-relative path of the source image, as written in front matter
+    max   optional; offer no candidate wider than this (for thumbnails)
+
+  Prints nothing when the image has no entry in _data/image_variants.yml,
+  which is the case for an image that was added without running the script.
+  Callers therefore emit srcset and sizes only when the result is not empty;
+  the plain src keeps working on its own.
+{%- endcomment -%}
+{%- assign srcset_entry = site.data.image_variants[include.src] -%}
+{%- if srcset_entry -%}
+  {%- assign srcset_max = include.max | default: 99999 | plus: 0 -%}
+  {%- capture srcset_list -%}
+    {%- for candidate in srcset_entry.srcset -%}
+      {%- if candidate.w <= srcset_max -%}{{ candidate.src | relative_url }} {{ candidate.w }}w|{%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {{- srcset_list | split: '|' | join: ', ' -}}
+{%- endif -%}

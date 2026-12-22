@@ -200,255 +200,6 @@
 /* ============================================================
    WIKI OVERVIEW PAGE (index.md)
    ============================================================ */
-.wiki-hero {
-  padding-bottom: 2rem;
-  margin-bottom: 2.4rem;
-  border-bottom: 1px solid var(--line);
-}
-.wiki-hero__title {
-  font-size: clamp(2rem, 5vw, 3rem);
-  letter-spacing: 0;
-}
-.wiki-hero__lead {
-  margin-top: 0.9rem;
-  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
-  color: var(--ink-700);
-  font-weight: 500;
-  line-height: 1.35;
-}
-.wiki-hero__desc {
-  margin-top: 0.8rem;
-  font-size: 1.02rem;
-  color: var(--ink-500);
-  line-height: 1.65;
-  max-width: 44rem;
-}
-
-/* Intro section */
-.wiki-intro {
-  margin-top: 2.5rem;
-}
-.wiki-intro h2 {
-  font-size: clamp(1.4rem, 3vw, 1.85rem);
-  margin-bottom: 0.5rem;
-  letter-spacing: 0;
-}
-.wiki-intro > p {
-  color: var(--ink-500);
-  margin-bottom: 1rem;
-}
-.wiki-questions {
-  list-style: none;
-  display: grid;
-  gap: 0.7rem;
-  margin: 1.3rem 0;
-}
-.wiki-questions li {
-  position: relative;
-  padding-left: 1.7rem;
-  color: var(--ink-700);
-  line-height: 1.55;
-}
-.wiki-questions li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.5em;
-  width: 9px; height: 9px;
-  border-right: 2px solid var(--accent);
-  border-top: 2px solid var(--accent);
-  transform: rotate(45deg);
-}
-
-/* ---- Reading Paths ---- */
-.reading-paths {
-  margin-top: 3rem;
-}
-.reading-paths h2 {
-  font-size: clamp(1.4rem, 3vw, 1.85rem);
-  margin-bottom: 0.5rem;
-  letter-spacing: 0;
-}
-.reading-paths__intro {
-  color: var(--ink-500);
-  margin-bottom: 1.6rem;
-}
-.reading-paths__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.2rem;
-}
-
-.reading-path {
-  background: var(--bg-card);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  padding: 1.6rem;
-  transition: border-color var(--dur), box-shadow var(--dur), transform var(--dur);
-}
-.reading-path:hover {
-  border-color: var(--line-strong);
-  box-shadow: var(--sh-md);
-  transform: translateY(-3px);
-}
-.reading-path__header {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.9rem;
-  margin-bottom: 0.9rem;
-}
-.reading-path__icon {
-  width: 44px; height: 44px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--r-md);
-  background: var(--teal-700);
-  color: #fff;
-}
-.reading-path__icon svg { width: 22px; height: 22px; }
-.reading-path__meta { flex: 1; }
-.reading-path__number {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
-  font-weight: 600;
-}
-.reading-path__title {
-  font-size: 1.1rem;
-  margin-top: 2px;
-  line-height: 1.25;
-}
-.reading-path__desc {
-  font-size: 0.9rem;
-  color: var(--ink-500);
-  line-height: 1.55;
-  margin-bottom: 1.2rem;
-}
-.reading-path__steps {
-  list-style: none;
-  counter-reset: rs;
-  display: grid;
-  gap: 0.4rem;
-  margin-bottom: 1.2rem;
-}
-.reading-path__steps li { counter-increment: rs; }
-.reading-path__steps a {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  padding: 0.6rem 0.75rem;
-  background: var(--bg-soft);
-  border-radius: var(--r-sm);
-  transition: background var(--dur);
-}
-.reading-path__steps a:hover { background: var(--bg-tint); }
-.reading-path__steps a::before {
-  content: counter(rs);
-  width: 22px; height: 22px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--teal-700);
-  color: #fff;
-  border-radius: 50%;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-}
-.step-title {
-  flex: 1;
-  font-size: 0.88rem;
-  color: var(--ink-700);
-  font-weight: 500;
-}
-.step-arrow {
-  color: var(--ink-300);
-  font-size: 1.1rem;
-  transition: transform var(--dur), color var(--dur);
-}
-.reading-path__steps a:hover .step-arrow {
-  transform: translateX(3px);
-  color: var(--teal-600);
-}
-.reading-path__outcome {
-  font-size: 0.88rem;
-  color: var(--ink-600);
-  line-height: 1.55;
-  padding: 0.8rem 1rem;
-  background: var(--accent-soft);
-  border-left: 3px solid var(--accent);
-  border-radius: 0 var(--r-sm) var(--r-sm) 0;
-}
-.reading-path__outcome strong { color: var(--accent-dark); }
-
-/* ---- Category cards ---- */
-.wiki-categories {
-  margin-top: 3rem;
-}
-.wiki-categories h2 {
-  font-size: clamp(1.4rem, 3vw, 1.85rem);
-  margin-bottom: 1.4rem;
-  letter-spacing: 0;
-}
-.category-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1rem;
-}
-.category-card {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1.3rem;
-  background: var(--bg-card);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  transition: border-color var(--dur), box-shadow var(--dur), transform var(--dur);
-}
-.category-card:hover {
-  border-color: var(--teal-300);
-  box-shadow: var(--sh-md);
-  transform: translateY(-3px);
-}
-.category-card__icon {
-  width: 46px; height: 46px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--r-md);
-  background: var(--bg-tint);
-  color: var(--teal-600);
-  transition: background var(--dur), color var(--dur);
-}
-.category-card:hover .category-card__icon {
-  background: var(--teal-700);
-  color: #fff;
-}
-.category-card__icon svg { width: 23px; height: 23px; }
-.category-card__content { flex: 1; min-width: 0; }
-.category-card__title {
-  font-size: 1.05rem;
-  margin-bottom: 2px;
-}
-.category-card__desc {
-  font-size: 0.86rem;
-  color: var(--ink-500);
-}
-.category-card__arrow {
-  font-size: 1.2rem;
-  color: var(--ink-300);
-  transition: transform var(--dur), color var(--dur);
-}
-.category-card:hover .category-card__arrow {
-  transform: translateX(4px);
-  color: var(--teal-600);
-}
 
 /* Wiki page footer line */
 .wiki-main hr {
@@ -457,7 +208,6 @@
   background: var(--line);
   margin: 3rem 0 1.5rem;
 }
-.wiki-main > .wiki-hero + * + * + * + * + * + hr + p,
 .wiki-main p:last-child {
   font-size: 0.9rem;
   color: var(--ink-500);
@@ -478,6 +228,10 @@
 .article-header__cover {
   display: block;
   width: 100%;
+  /* height:auto hands the box to aspect-ratio. Without it the height
+     attribute on the <img> wins, max-height turns that into a fixed 480px,
+     and a phone shows a tall portrait slice of a landscape picture. */
+  height: auto;
   aspect-ratio: 16 / 9;
   max-height: 480px;
   object-fit: cover;
@@ -989,19 +743,9 @@
   .wiki-sidebar.open { transform: none; }
   .wiki-mobile-toggle { display: flex; }
   .wiki-main { padding-top: 1.8rem; }
-
-  .reading-paths__grid {
-    grid-template-columns: 1fr;
-  }
-  .category-cards {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 
 @media (max-width: 560px) {
-  .category-cards {
-    grid-template-columns: 1fr;
-  }
   .article-meta { gap: 0.8rem; }
   .glossary-term__header { padding: 1rem 1.2rem; }
   .glossary-term__body { padding: 1rem 1.2rem; }
@@ -1209,7 +953,8 @@
 .flow-row__b p { font-size: 0.88rem; color: var(--ink-500); }
 .flow-row__tag { font-family: var(--font-mono); font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: var(--r-full); white-space: nowrap; }
 .flow-row__tag.line { background: rgba(20,80,79,0.1); color: var(--layer-line); }
-.flow-row__tag.site { background: rgba(194,77,3,0.1); color: var(--layer-site); }
+/* On its own tint --layer-site drops to 4.2:1 at this size; one step deeper holds 5.5:1. */
+.flow-row__tag.site { background: rgba(194,77,3,0.1); color: var(--accent-deep); }
 .flow-row__tag.cloud { background: rgba(27,90,138,0.1); color: var(--layer-cloud); }
 .flow-row[hidden] { display: none; }
 /* Filtering a numbered sequence must not renumber it, so matches are
@@ -1295,8 +1040,10 @@ body.wiki .site-header .nav__links > li > a:hover {
   background: rgba(255, 255, 255, 0.07);
 }
 
+/* --accent on the dark header only reaches 4.0:1; the lighter ember is the
+   one used for accent text on dark surfaces elsewhere and reaches 5.4:1. */
 body.wiki .site-header .nav__links > li > a.active {
-  color: #E85D04 !important;
+  color: var(--accent-light) !important;
   background: rgba(232, 93, 4, 0.12);
 }
 
@@ -1320,11 +1067,11 @@ body.wiki .site-header .nav__mobile {
   background: rgba(3, 31, 29, 0.98);
 }
 
-body.wiki .site-header .nav__mobile a {
+body.wiki .site-header .nav__mobile > a {
   color: rgba(255, 255, 255, 0.76) !important;
 }
 
-body.wiki .site-header .nav__mobile a:hover {
+body.wiki .site-header .nav__mobile > a:hover {
   color: #ffffff !important;
 }
 
@@ -1351,6 +1098,31 @@ body.wiki .site-header .nav__toggle span {
   display: block;
   width: max-content;
   min-width: 100%;
+}
+
+/* Copy button, added by wiki.js after each code block. It stays below the
+   code instead of floating over it: most blocks here are a line or two, and
+   an overlaid button would cover what it copies. Sticky keeps it at the left
+   edge while a long line scrolls sideways. */
+.article-content pre .copy-code {
+  position: sticky;
+  left: 0;
+  margin-top: 0.5rem;
+  padding: 0.3rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink-600);
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-full);
+  transition: color var(--dur), border-color var(--dur), background var(--dur);
+}
+.article-content pre .copy-code:hover {
+  color: var(--teal-700);
+  border-color: var(--teal-300);
+  background: var(--bg-soft);
 }
 
 .article-content table { display: block; max-width: 100%; overflow-x: auto; }

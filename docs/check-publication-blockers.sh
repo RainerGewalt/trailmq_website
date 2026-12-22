@@ -16,6 +16,9 @@
 # TrailMQ provide tamper-proof records? No.") and a guard that cries wolf gets
 # ignored. Claim review beyond this list is manual — see
 # docs/website-findings.md and the claim gate at the top of index.html.
+#
+# One check is not about strings: the resized copies of covers and product
+# screenshots must come from the pictures now in the repository (check 5).
 
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -85,6 +88,31 @@ if [ -f _site/sitemap.xml ] && ! grep -q '/imprint/' _site/sitemap.xml; then
   fail=1
 else
   echo "ok       imprint listed in sitemap"
+fi
+
+# 5 — resized image copies must be made from the pictures that are in the
+#     repository now. A cover or product screenshot replaced without re-running
+#     the generator leaves most visitors looking at the old picture; for a
+#     screenshot that is a statement about the product nobody reviewed.
+#     A new image without copies is not a blocker: it is served at full size.
+if [ -f ./generate_image_variants.sh ]; then
+  variants=$(bash ./generate_image_variants.sh --check 2>&1)
+  case $? in
+    0)
+      echo "ok       resized image copies match their sources"
+      ;;
+    1)
+      echo "BLOCKED  resized image copies are out of date"
+      printf '%s\n' "$variants" | grep -E '^(stale|broken) ' | while IFS= read -r l; do note "$l"; done
+      note "run ./generate_image_variants.sh and commit the result"
+      fail=1
+      ;;
+    *)
+      echo "BLOCKED  the resized image copies could not be checked"
+      printf '%s\n' "$variants" | while IFS= read -r l; do note "$l"; done
+      fail=1
+      ;;
+  esac
 fi
 
 echo

@@ -8,6 +8,8 @@
 // Accessibility contract (see docs/website-ia-and-flow.md §4):
 //   - no hover is required for anything
 //   - full keyboard operation with the standard tabs pattern
+//   - valid as a tab widget: the <ol>/<li> are made presentational and a
+//     wrapper inside each item is the panel (a list item may not be one)
 //   - the active step is announced through a polite live region
 //   - prefers-reduced-motion disables auto-advance and the cross-fade
 (function () {
@@ -33,6 +35,9 @@
 
   // ---------------------------------------------------------------- build UI
 
+  // From here on the steps are tab panels, not an ordered list.
+  list.setAttribute('role', 'presentation');
+
   var nav = document.createElement('div');
   nav.className = 'demo__tabs';
   nav.setAttribute('role', 'tablist');
@@ -41,13 +46,21 @@
   steps.forEach(function (step, i) {
     var id = step.id || 'demo-step-' + (i + 1);
     step.id = id;
+    step.setAttribute('role', 'presentation');
+
+    // The panel: a wrapper around everything the step contains.
+    var panel = document.createElement('div');
+    panel.className = 'demo__panel';
+    panel.id = id + '-panel';
+    while (step.firstChild) panel.appendChild(step.firstChild);
+    step.appendChild(panel);
 
     var tab = document.createElement('button');
     tab.type = 'button';
     tab.className = 'demo__tab';
     tab.id = id + '-tab';
     tab.setAttribute('role', 'tab');
-    tab.setAttribute('aria-controls', id);
+    tab.setAttribute('aria-controls', panel.id);
     tab.innerHTML =
       '<span class="demo__tab-n">' + (i + 1) + '</span>' +
       '<span class="demo__tab-l">' + (step.getAttribute('data-demo-label') || ('Step ' + (i + 1))) + '</span>';
@@ -58,9 +71,9 @@
     nav.appendChild(tab);
     tabs.push(tab);
 
-    step.setAttribute('role', 'tabpanel');
-    step.setAttribute('aria-labelledby', tab.id);
-    step.setAttribute('tabindex', '0');
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tab.id);
+    panel.setAttribute('tabindex', '0');
   });
 
   // Roving tabindex + arrow keys, per the APG tabs pattern.

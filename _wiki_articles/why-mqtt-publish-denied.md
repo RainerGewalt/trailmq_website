@@ -46,7 +46,7 @@ and hoping.
 Almost every confusing MQTT denial comes from conflating two different checks that
 happen at two different times.
 
-| | Authentication | Authorization |
+| <span class="visually-hidden">Aspect</span> | Authentication | Authorization |
 | --- | --- | --- |
 | Question | Who are you? | What may you do? |
 | When | Once, at `CONNECT` | On **every** publish and subscribe |

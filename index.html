@@ -132,17 +132,35 @@ faq:
 
     {% include demo.html %}
 
+    {%- comment -%}
+      The screenshots are shown at 530px on a desktop and never wider than
+      about 900px. <source> offers the WebP copies from
+      ./generate_image_variants.sh at three widths; the JPEG in <img> stays
+      as the fallback and is what a browser without WebP loads.
+    {%- endcomment %}
     <div class="demo-proof">
       <figure>
+        <picture>
+        {%- capture shot_srcset -%}{% include srcset.html src='/assets/images/product/preview-activity.jpg' %}{%- endcapture %}
+        {%- if shot_srcset != "" %}
+        <source type="image/webp" srcset="{{ shot_srcset }}" sizes="(max-width: 980px) 92vw, (max-width: 1180px) 45vw, 530px">
+        {%- endif %}
         <img src="{{ '/assets/images/product/preview-activity.jpg' | relative_url }}"
              width="1800" height="1180" loading="lazy" decoding="async"
              alt="The TrailMQ Activity screen filtered to Outcome: Denied. An Evidence integrity panel reports the verdict Chain intact over 1,895 system and action entries, with 843 entries not in the chain, no external anchoring and no digital signature. Below it, a table lists refused publishes by testuser from client demo-sensor-gateway-01 on the topics restricted/ops/setpoint and restricted/ops/config, each with the reason, outcome Denied, evidence Recorded and integrity Outside validated scope." />
+        </picture>
         <figcaption>Evaluation snapshot of the Activity view the replay is modelled on. Counts come from one local run; the replay uses synthetic identifiers.</figcaption>
       </figure>
       <figure>
+        <picture>
+        {%- capture shot_srcset -%}{% include srcset.html src='/assets/images/product/preview-access.jpg' %}{%- endcapture %}
+        {%- if shot_srcset != "" %}
+        <source type="image/webp" srcset="{{ shot_srcset }}" sizes="(max-width: 980px) 92vw, (max-width: 1180px) 45vw, 530px">
+        {%- endif %}
         <img src="{{ '/assets/images/product/preview-access.jpg' | relative_url }}"
              width="1800" height="1180" loading="lazy" decoding="async"
              alt="The TrailMQ Access screen. It lists two users, testadmin with the admin role and testuser with the publisher role, and a Topic rules panel with a Check a topic field that resolves the effective rule for a given topic. A panel headed Seen in traffic, not configured lists five topics that carried messages without a matching rule." />
+        </picture>
         <figcaption>Evaluation snapshot of the Access view, where the effective rule for a topic is resolved.</figcaption>
       </figure>
     </div>
