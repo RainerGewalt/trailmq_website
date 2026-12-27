@@ -155,7 +155,7 @@ This test exposes the difference between a dashboard counter, a broker decision 
 
 TrailMQ is a self-hosted MQTT broker with policy enforcement and attributed decision records built in. Standard MQTT clients connect directly.
 
-The current public evaluation records every refusal in a dedicated message-evidence store, and an allowed publish where message evidence is enabled for its topic rule. An allowed subscribe is counted, not recorded. A denial includes the authenticated user, MQTT client ID, action, topic, outcome and canonical reason. The Evaluation Preview exposes these records under Activity, and the REST API exposes them through `/api/v1/audit/messages`.
+The current public evaluation records every refused publish or subscribe in a dedicated message-evidence store, and an allowed publish where message evidence is enabled for its topic rule. An allowed subscribe is not recorded. A denial includes the authenticated user, MQTT client ID, action, topic, outcome and canonical reason. The Evaluation Preview exposes these records under Activity, and the REST API exposes them through `/api/v1/audit/messages`.
 
 TrailMQ also provides a hash-linked integrity check over a **separate system/action store** containing sign-ins, administrative changes, identity and role changes, and policy or topic-rule changes. That verdict does not cover MQTT message evidence, including publish and subscribe refusals. TrailMQ labels those records `Outside validated scope` instead of treating the chain as broader than it is.
 

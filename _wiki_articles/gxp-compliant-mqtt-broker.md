@@ -217,7 +217,7 @@ It emerges from controlled, explainable system behavior.
 
 TrailMQ is a self-hosted MQTT broker designed for this gap. Standard MQTT clients connect to it directly over TLS or WebSocket.
 
-In TrailMQ {{ site.product_version }}, each action must pass the identity's role permission and the namespace/topic rule. Every refusal is stored in a dedicated MQTT decision store with identity, client, action, topic, outcome and a canonical denial reason. An allowed publish is stored there where message evidence is enabled for its topic rule; an allowed subscribe is counted, not recorded.
+In TrailMQ {{ site.product_version }}, each action must pass the identity's role permission and the namespace/topic rule. Every refused publish or subscribe is stored in a dedicated MQTT decision store with identity, client, action, topic, outcome and a canonical denial reason. An allowed publish is stored there where message evidence is enabled for its topic rule; an allowed subscribe is not recorded.
 
 The purpose is to make message behavior reviewable:
 

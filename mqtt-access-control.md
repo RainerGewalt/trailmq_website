@@ -6,8 +6,8 @@ crumb: "MQTT access control"
 description: "How MQTT access control works: authentication versus authorization, roles and permissions, topic ACLs, wildcard scope and fail-closed defaults."
 subtitle: "Authentication tells a broker who is connecting. Access control decides what that identity may do on every publish and subscribe that follows."
 permalink: /mqtt-access-control/
-updated: September 2026
-last_modified_at: 2026-09-14
+updated: December 2026
+last_modified_at: 2026-12-27
 faq:
   - q: "What is MQTT access control?"
     a: "MQTT access control is the set of rules that decide which authenticated identity may publish to or subscribe to which topics. It is evaluated on every operation, separately from the authentication that happens once at CONNECT."
@@ -136,9 +136,9 @@ afterwards means correlating an ACL file whose current state may differ from its
 at the time, a connection log with client ids but no usernames, and an application log
 with usernames but no topics.
 
-TrailMQ records each refusal as it makes it — actor, role, client id, action, topic,
+TrailMQ records each refused publish or subscribe as it makes the refusal — actor, role, client id, action, topic,
 time, outcome, and a reason in prose that names which gate refused. Allowed operations
-are counted; an allowed publish is recorded where message evidence is enabled for its
+get no individual record, except that an allowed publish is recorded where message evidence is enabled for its
 topic. It also states
 what that evidence is worth: the hash-linked integrity chain covers system and action
 entries, and MQTT decision records are labelled `Outside validated scope` because the

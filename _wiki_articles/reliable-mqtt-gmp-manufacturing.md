@@ -202,7 +202,7 @@ The risk is missing evidence around MQTT.
 
 TrailMQ is a self-hosted MQTT broker for paths where access decisions must remain attributable and reviewable. Standard MQTT clients connect directly; there is no TrailMQ SDK, proxy or sidecar.
 
-TrailMQ {{ site.product_version }} applies role permission and namespace/topic policy before the operation proceeds. It records every refusal, and allowed publishes where message evidence is enabled for the topic, separately from its hash-linked system/action history.
+TrailMQ {{ site.product_version }} applies role permission and namespace/topic policy before the operation proceeds. It records every refused publish or subscribe, and allowed publishes where message evidence is enabled for the topic, separately from its hash-linked system/action history.
 
 That helps teams answer questions such as:
 

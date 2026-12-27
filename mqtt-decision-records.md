@@ -7,7 +7,7 @@ description: "What an MQTT audit log or audit trail must contain to be useful mo
 subtitle: "Broker logs tell you what the transport did. A decision record tells you what the broker decided, for whom, and why."
 permalink: /mqtt-decision-records/
 updated: December 2026
-last_modified_at: 2026-12-22
+last_modified_at: 2026-12-27
 faq:
   - q: "What should an MQTT audit trail record?"
     a: "At minimum the authenticated identity, the MQTT client id, the operation, the exact topic evaluated, a timestamp from a synchronised clock, the outcome and, for refusals, a reason that distinguishes a missing permission from a missing topic rule. It should also state whether broker acceptance or subscriber delivery is being claimed."
@@ -97,15 +97,19 @@ telling you less, less precisely.
 
 ## What TrailMQ records, and what it does not
 
-**Always recorded.** Security events: sign-in attempts, refusals,
-administrative changes, account deactivation. These are not optional and not subject to
-per-topic configuration.
+**Always recorded.** Every refused publish or subscribe, administrative changes and
+account deactivation. These are not optional and not subject to per-topic configuration.
+
+**Recorded up to a bound.** Sign-in attempts and refused connections. When one address
+keeps failing, TrailMQ {{ site.product_version }} refuses it early; past that bound the
+attempts are enforced and counted, and no longer recorded one by one. The
+[release notes]({{ site.product_release_url }}){:target="_blank" rel="noopener"} give the numbers.
 
 **Recorded when configured.** Allowed publishes, with the messages themselves.
 `Record message evidence` is a per-topic-rule setting, so payload retention stays a deliberate decision per namespace
 rather than a global default that quietly accumulates process data.
 
-**Counted, not recorded.** Allowed subscribes, and allowed publishes on topics without
+**Not recorded.** Allowed subscribes, and allowed publishes on topics without
 message evidence. TrailMQ {{ site.product_version }} writes no individual record for them.
 
 **Covered by the integrity chain.** A hash-linked chain walks the system and action

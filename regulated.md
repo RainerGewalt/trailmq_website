@@ -7,7 +7,7 @@ description: "What TrailMQ contributes to a regulated assessment, where it stops
 subtitle: "TrailMQ is a technical control, not a compliance outcome. This page states its boundaries and points to the guides that cover the rest."
 permalink: /regulated/
 updated: December 2026
-last_modified_at: 2026-12-22
+last_modified_at: 2026-12-27
 faq:
   - q: "Does TrailMQ make a system compliant?"
     a: "No. TrailMQ provides technical controls and reviewable records that can support an assessment. Validation, risk assessment and procedural controls remain the responsibility of the regulated organisation. TrailMQ is not a certification, not WORM storage, not an Annex 11 package and not a 21 CFR Part 11 package."
@@ -41,7 +41,7 @@ context, not conformity.
 ## What TrailMQ contributes
 
 Two independent authorization gates, with unconfigured namespaces closed until a
-rule opens them. An attributable record of every refusal, carrying actor, role, client
+rule opens them. An attributable record of every refused publish or subscribe, carrying actor, role, client
 id, action, topic, time, outcome and reason, and of allowed publishes where message
 evidence is enabled for the topic. Sign-ins, administrative changes and
 policy or topic-rule changes recorded as system and action entries. And a
