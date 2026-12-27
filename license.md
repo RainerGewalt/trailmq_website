@@ -7,7 +7,7 @@ description: Plain-English TrailMQ evaluation license summary covering permitted
 subtitle: TrailMQ is distributed under a proprietary evaluation license. The public package is free for local, non-production technical evaluation within the binding license terms.
 updated: December 2026
 permalink: /license/
-last_modified_at: 2026-12-22
+last_modified_at: 2026-12-27
 ---
 
 <div class="callout callout--accent">
@@ -85,7 +85,7 @@ Support is best effort from the maintainer: issues and emails are read and answe
 
 ## Why the evaluation boundary?
 
-The public package answers technical-fit questions locally, before anyone has to trust anything: run it, trigger your own denial and read the record. Three statements stay separate on this site: *you may use it* is what the license says; *it was tested for this* is what the documented scenarios and the [reproducible proof](https://github.com/RainerGewalt/TrailMQ/blob/master/docs/why-was-my-mqtt-access-denied.md){:target="_blank" rel="noopener"} show; *you get support* is a commitment nobody has made. The boundary around production, commercial, hosted and redistributed use stays in place until the license changes.
+The public package answers technical-fit questions locally, before anyone has to trust anything: run it, trigger your own denial and read the record. Three statements stay separate on this site: *you may use it* is what the license says; *it was tested for this* is what the documented scenarios and the [reproducible proof](https://github.com/RainerGewalt/TrailMQ/blob/master/docs/why-was-my-mqtt-access-denied.md){:target="_blank" rel="noopener"} show; *you get support* is a commitment nobody has made. The license sets the boundary around production, commercial, hosted and redistributed use.
 
 ## Getting started
 
