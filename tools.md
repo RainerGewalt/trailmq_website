@@ -20,6 +20,8 @@ says what the result does not show. All three have been tested by their author o
 | How do I trigger rclone transfers over MQTT? | [TrailTransfer](https://github.com/RainerGewalt/trailtransfer): worker that runs allowlisted rclone actions from an MQTT command | [rclone over MQTT]({{ '/trigger-rclone-over-mqtt/' | relative_url }}) |
 | How can someone else verify my event journal? | [Trail Evidence](https://github.com/RainerGewalt/trail-evidence): one JSON record format with a hash chain, and verifiers in Go, Python and the browser | [Repository](https://github.com/RainerGewalt/trail-evidence) |
 
+**Quick browser check** · [Check your OPC UA NodeIds]({{ '/opc-ua-nodeid-check/' | relative_url }}) after a PLC update. Bring two lists with namespace URIs or try the built-in example. The comparison runs locally and independently of the three packages.
+
 ## How they relate to TrailMQ
 
 [TrailMQ]({{ '/' | relative_url }}) is the MQTT broker this site is about. It is
