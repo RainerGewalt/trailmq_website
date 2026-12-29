@@ -32,7 +32,7 @@ tense anywhere on the site.
 | **Act**: create/edit topic rules and users in Access, or via REST | Access screenshot, README |
 | **Retest**: re-run the publish, or `./trailmq verify` | README |
 | "Seen in traffic, not configured" topic observations | Access screenshot |
-| Per-topic-rule `Record message evidence` toggle; refused publishes and subscribes always recorded; allows not recorded one by one, allowed publishes recorded with message evidence | Access screenshot |
+| Per-topic-rule `Record message evidence` toggle; refused publishes and subscribes always recorded; allowed publishes get a decision record with message evidence, other stored data is listed on the decision records page | Access screenshot |
 | Hash-linked integrity chain over system/action entries, with verdict, entries checked, entries excluded, "External anchoring: None", "Digital signature: None" | Activity screenshot, README |
 | `./trailmq quickstart` / `verify` / `credentials` / `open` / `doctor` | README |
 | Deliberate tamper scenario | `docs/scenarios/04-tamper-evidence.md` |

@@ -105,12 +105,17 @@ keeps failing, TrailMQ {{ site.product_version }} refuses it early; past that bo
 attempts are enforced and counted, and no longer recorded one by one. The
 [release notes]({{ site.product_release_url }}){:target="_blank" rel="noopener"} give the numbers.
 
-**Recorded when configured.** Allowed publishes, with the messages themselves.
-`Record message evidence` is a per-topic-rule setting, so payload retention stays a deliberate decision per namespace
-rather than a global default that quietly accumulates process data.
+**Recorded when configured.** Message evidence for allowed publishes: the decision, with the
+message itself. `Record message evidence` is a per-topic-rule setting.
 
-**Not recorded.** Allowed subscribes, and allowed publishes on topics without
-message evidence. TrailMQ {{ site.product_version }} writes no individual record for them.
+**Kept without that setting.** Two components that are on by default store data of accepted
+publishes on every topic, whether or not message evidence is enabled. One keeps an entry per
+publish with client ID, user name, topic and time, and does not delete it. The other keeps
+recent messages with their payload, up to 100 per topic and 64 KiB each, for setting up
+metrics. Neither is a decision record or covered by the integrity chain. Plan disk space and
+data protection for both.
+
+**Not recorded.** Allowed subscribes.
 
 **Covered by the integrity chain.** A hash-linked chain walks the system and action
 store — sign-ins, administrative changes, identity and role changes, policy and

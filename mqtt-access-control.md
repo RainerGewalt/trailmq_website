@@ -137,9 +137,10 @@ at the time, a connection log with client ids but no usernames, and an applicati
 with usernames but no topics.
 
 TrailMQ records each refused publish or subscribe as it makes the refusal — actor, role, client id, action, topic,
-time, outcome, and a reason in prose that names which gate refused. Allowed operations
-get no individual record, except that an allowed publish is recorded where message evidence is enabled for its
-topic. It also states
+time, outcome, and a reason in prose that names which gate refused. An allowed
+publish gets a decision record where message evidence is enabled for its topic, and an allowed subscribe
+gets none. [Other data TrailMQ keeps about publishes]({{ '/mqtt-decision-records/' | relative_url }}) is listed
+separately. It also states
 what that evidence is worth: the hash-linked integrity chain covers system and action
 entries, and MQTT decision records are labelled `Outside validated scope` because the
 chain does not walk them.
