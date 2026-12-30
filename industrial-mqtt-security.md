@@ -6,8 +6,8 @@ crumb: "Industrial MQTT security"
 description: "Practical MQTT security for OT networks: TLS, per-device identity, least privilege on topics, fail-closed namespaces and reviewable access decisions."
 subtitle: "In an OT network the risk is not only an outsider getting in. It is an authenticated client writing to a topic nobody meant it to reach."
 permalink: /industrial-mqtt-security/
-updated: September 2026
-last_modified_at: 2026-09-14
+updated: December 2026
+last_modified_at: 2026-12-27
 faq:
   - q: "Is MQTT secure for industrial use?"
     a: "MQTT can be operated securely, but the protocol provides no security by itself. It defines no encryption, no identity model and no authorization model. Security comes from TLS, per-device identity, topic-level least privilege and the broker's enforcement, all of which are deployment choices rather than protocol features."
@@ -134,8 +134,8 @@ namespaces as a separate decision.
 ## Where TrailMQ fits
 
 TrailMQ is a self-hosted MQTT broker that enforces role and topic access policy and
-records each decision as it makes it, with the actor, role, client id, topic, outcome
-and a reason in prose. Standard MQTT clients connect directly — no SDK, proxy or
+records each refused operation as it happens, with the actor, role, client id, topic,
+outcome and a reason in prose. Standard MQTT clients connect directly — no SDK, proxy or
 sidecar — and the whole stack runs on your own infrastructure with no cloud dependency
 and no telemetry.
 

@@ -1,5 +1,5 @@
 title: "TrailMQ – MQTT Access Control You Can Understand"
-description: "MQTT permissions you can understand. A self-hosted MQTT broker for developers that controls access and records why each publish or subscribe was allowed or denied."
+description: "MQTT permissions you can understand. A self-hosted MQTT broker for developers that controls access and records why a publish or subscribe was denied."
 
 # There is no TrailMQ legal entity and no team. The site is operated by a natural
 # person; see docs/legal-findings.md (L3). Do not reintroduce "TrailMQ Team".

@@ -6,8 +6,8 @@ crumb: "Decision records"
 description: "What an MQTT audit log or audit trail must contain to be useful months later: identity, client id, topic, outcome and reason — and how it differs from broker logs."
 subtitle: "Broker logs tell you what the transport did. A decision record tells you what the broker decided, for whom, and why."
 permalink: /mqtt-decision-records/
-updated: September 2026
-last_modified_at: 2026-09-14
+updated: December 2026
+last_modified_at: 2026-12-27
 faq:
   - q: "What should an MQTT audit trail record?"
     a: "At minimum the authenticated identity, the MQTT client id, the operation, the exact topic evaluated, a timestamp from a synchronised clock, the outcome and, for refusals, a reason that distinguishes a missing permission from a missing topic rule. It should also state whether broker acceptance or subscriber delivery is being claimed."
@@ -84,7 +84,7 @@ more than the system can show. TrailMQ states it in its own Activity view:
 
 Worth walking through why each is separate:
 
-- An operation can be **denied** and **not recorded**, if recording was never
+- An operation can be **allowed** and **not recorded**, if recording was never
   configured for that path.
 - An operation can be **recorded** and still sit **outside** whatever integrity check
   the system advertises, if that check only walks part of the store.
@@ -97,13 +97,25 @@ telling you less, less precisely.
 
 ## What TrailMQ records, and what it does not
 
-**Always recorded.** Security and decision events: sign-in attempts, refusals,
-administrative changes, account deactivation. These are not optional and not subject to
-per-topic configuration.
+**Always recorded.** Every refused publish or subscribe, administrative changes and
+account deactivation. These are not optional and not subject to per-topic configuration.
 
-**Recorded when configured.** The messages themselves. `Record message evidence` is a
-per-topic-rule setting, so payload retention stays a deliberate decision per namespace
-rather than a global default that quietly accumulates process data.
+**Recorded up to a bound.** Sign-in attempts and refused connections. When one address
+keeps failing, TrailMQ {{ site.product_version }} refuses it early; past that bound the
+attempts are enforced and counted, and no longer recorded one by one. The
+[release notes]({{ site.product_release_url }}){:target="_blank" rel="noopener"} give the numbers.
+
+**Recorded when configured.** Message evidence for allowed publishes: the decision, with the
+message itself. `Record message evidence` is a per-topic-rule setting.
+
+**Kept without that setting.** Two components that are on by default store data of accepted
+publishes on every topic, whether or not message evidence is enabled. One keeps an entry per
+publish with client ID, user name, topic and time, and does not delete it. The other keeps
+recent messages with their payload, up to 100 per topic and 64 KiB each, for setting up
+metrics. Neither is a decision record or covered by the integrity chain. Plan disk space and
+data protection for both.
+
+**Not recorded.** Allowed subscribes.
 
 **Covered by the integrity chain.** A hash-linked chain walks the system and action
 store — sign-ins, administrative changes, identity and role changes, policy and
