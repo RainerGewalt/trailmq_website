@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>OPC UA NodeId checker · Did the namespace index change? | TrailMQ</title>
+<link rel="canonical" href="https://trailmq.com/opc-ua-nodeid-check/">
+<meta name="description" content="Compare two OPC UA tag lists locally. Check for a shifted namespace index, a reused address or a changed data type after a PLC update.">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142d38;background:#f4f6f5;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1080px,93%);margin:auto;padding:28px 0 56px}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #c8d6d5;padding-bottom:18px;font-weight:750}
+header span,small{font-size:13px;color:#22645b}h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.05em;line-height:1.04;margin:32px 0 14px}
+p{max-width:79ch;margin:10px 0 16px}a{color:#006e62;text-underline-offset:3px}
+section{background:white;border:1px solid #d5dfdd;border-radius:14px;padding:clamp(14px,3vw,26px);margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+textarea{width:100%;height:136px;padding:12px;font:14px/1.8 monospace;white-space:pre;resize:vertical;border-radius:8px;border:1px solid #90aba9;background:#f7faf9;color:inherit;margin-top:8px;tab-size:3}
+label,summary{font-weight:650}summary,button{cursor:pointer}button{background:white;color:#174e4a;border:1px solid #acc3bf;border-radius:7px;padding:9px 14px;font:600 14px system-ui}
+button:hover{background:#e5efeb}#run{background:#00695c;color:white;border:1px solid #00695c}nav{justify-content:start;margin-top:12px}
+h2{font-size:21px;margin:0 0 8px}article{display:grid;grid-template-columns:160px 1fr;border-top:1px solid #dbe4e2;padding:13px 0;gap:6px;overflow-wrap:anywhere}
+article b{color:#894315}article b.ok{color:#11685d}code{font:14px/1.55 monospace;overflow-wrap:anywhere}
+details{margin:12px 0}footer{margin-top:24px;font-size:14px}#msg{color:#924219}
+@media(max-width:600px){article{grid-template-columns:1fr}header{font-size:14px}}
+</style>
+<main>
+<header>TrailMQ &nbsp; / &nbsp; OPC UA field tools <span>Local only · No server connection</span></header>
+<h1>Did the namespace index change?</h1>
+<p>After a PLC update, a saved NodeId can point to the wrong namespace. Compare two lists from the same server to see which addresses need a closer look.</p>
+<section>
+<h2>Start with what you have</h2>
+<p>Have one list? Save it today and reopen it after the update. Have two? Compare them now. Your files stay on this device.</p>
+<nav><button id="clear">Start with my data</button><button id="sample">Load example</button></nav>
+<p>Paste rows from a spreadsheet, or open a saved list or TrailSource inventory JSON. Use tabs or | between columns. Type is optional.</p>
+<code>NodeId | Namespace URI | Data type</code>
+<details><summary>Only have NodeIds? Enter each namespace once.</summary>
+<p>Put one mapping per index above your tags, using the URI from that session. Then paste one NodeId per line. Repeat separately for each session.</p>
+<pre>2 | urn:line
+ns=2;s=Speed
+ns=2;s=Temp</pre></details>
+<details><summary>What does the TrailSource import check?</summary>
+<p>Use a copy of the inventory JSON with an items array. This extracts only NodeId, namespace URI and type. It does not verify fingerprints, access rights, timestamps or coverage. Use the same server, browse roots and account. Journals and reports are not supported. Files up to 5 MB. No files are sent to GitHub.</p></details>
+<details><summary>Where do I find these values?</summary>
+<p>In your OPC UA browser, read Server → NamespaceArray (i=2255). For ns=2 use the entry at index 2, counting from zero. Repeat for the new session. Keep the original table with your commissioning records. Without an old mapping, the current server alone cannot tell you what ns=2 used to mean.</p>
+<p>Use explicit ns=… with numeric (i) or string (s) identifiers. Up to 1,000 rows per side, no headers. Spaces at field edges are trimmed. Use tabs if a value contains a vertical bar. Exclude identifiers with significant outer whitespace, tabs or line breaks. Use consistent type labels. Never paste credentials.</p></details>
+<div class="grid"><div><label>Before<textarea id="old" spellcheck="false" autocomplete="off"></textarea></label>
+<input type="file" id="oldFile" aria-label="Open Before file" accept=".json,.txt,.tsv" style="max-width:100%">
+<button id="oldSave">Save before list</button></div><div><label>After<textarea id="new" spellcheck="false" autocomplete="off"></textarea></label>
+<input type="file" id="newFile" aria-label="Open After file" accept=".json,.txt,.tsv" style="max-width:100%">
+<button id="newSave">Save after list</button></div></div>
+<nav><button id="run">Compare lists</button><small id="state" role="status"></small></nav>
+<small>Saved text files contain tag addresses and URIs in plain text. Keep them private.</small>
+<noscript>Enable JavaScript locally to run the comparison.</noscript>
+</section>
+<section aria-live="polite" id="results"></section>
+<h2>What should I check next?</h2>
+<p>For a moved index, resolve the URI again when connecting and test the read with the intended account. If an old address is reused, confirm the target before enabling writes. A missing row may reflect permissions or export scope. Compare the same roots and user rights.</p>
+<p>This checks exact URI, identifier kind and identifier text, plus type labels when supplied. It cannot detect a new meaning behind an unchanged identifier, verify access, match renamed nodes or validate a client. It does not parse NodeSet XML.</p>
+<p><strong>Want to record changes automatically?</strong> See how <a href="https://github.com/RainerGewalt/trailsource/blob/main/docs/what-changed-in-my-opc-ua-data-source.md">TrailSource records an OPC UA interface change</a> in a local lab. The browser check works independently. It does not import TrailSource journals.</p>
+<footer><a href="https://reference.opcfoundation.org/specs/OPC-10000-3/5.2">OPC UA Part 3 · NodeId</a><a href="https://github.com/RainerGewalt/trailsource/issues/new">Share feedback · public GitHub issue</a></footer>
+<small>Feedback is optional. Tell us whether this was a first check or a repeat, and what decision it changed. Omit plant data, addresses and files.</small>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), output=el('results');
+function parse(text,side){
+ const names=new Map(),positions=new Map(),nodes=new Map(),addresses=new Map();
+ const validURI=value=>/^[a-z][a-z0-9+.\-]*:\S+$/i.test(value);
+ function register(idx,uri,fail){
+  if((idx==='0')!==(uri==='http://opcfoundation.org/UA/'))fail('Index 0 is reserved for http://opcfoundation.org/UA/');
+  if((names.has(idx)&&names.get(idx)!==uri)||(positions.has(uri)&&positions.get(uri)!==idx))fail('Conflicting namespace mapping.');
+  names.set(idx,uri);positions.set(uri,idx);
+ }
+ if(text.length>500000)throw Error(side+' exceeds 500,000 characters.');
+ for(const [i,line] of text.split(/\r?\n/).entries()){
+  if(!line.trim())continue;
+  const fail=s=>{throw Error(side+' · row '+(i+1)+' · '+s)};
+  const parts=line.split(line.includes('\t')?'\t':'|').map(x=>x.trim());
+  if(parts.length===2 && /^(0|[1-9]\d*)$/.test(parts[0])){
+   const [idx,uri]=parts;
+   if(+idx>65535||!validURI(uri))fail('Invalid namespace mapping.');
+   register(idx,uri,fail);
+   continue;
+  }
+  let [addr,uri,type]=parts;
+  const m=/^ns=(0|[1-9]\d*);(i=(?:0|[1-9]\d*)|s=.+)$/.exec(addr);
+  if(m&&parts.length===1){
+   uri=names.get(m[1]);
+   if(!uri)fail('Add the mapping above this row: '+m[1]+' | urn:your-namespace');
+  }
+  if(parts.length>3||!uri||!m||+m[1]>65535||(m[2].startsWith('i=')&&+m[2].slice(2)>4294967295)||!validURI(uri))fail('Expected ns=2;s=Speed | urn:example:line | Double');
+  const idx=m[1],key=JSON.stringify([uri,m[2]]);
+  register(idx,uri,fail);
+  if(nodes.has(key))fail('Duplicate NodeId.');
+  if(nodes.size>=1000)fail('Limit is 1,000 tags per list.');
+
+  nodes.set(key,{addr,uri,type});addresses.set(addr,uri);
+ }
+ if(!nodes.size)throw Error(side+' needs at least one row. With one list, use Save to keep it for the next update.');
+ return {nodes,addresses,names};
+}
+function add(parent,tag,text){const item=document.createElement(tag);item.textContent=text;parent.append(item);return item}
+function run(){
+ output.replaceChildren();
+ try{
+  const a=parse(el('old').value,'Before'),b=parse(el('new').value,'After');
+  let flagged=0,total=0;
+  const heading=add(output,'h2','');
+  function row(flags,description){
+   total++;
+   if(flags.length)flagged++;
+   const item=add(output,'article','');
+   add(item,'b',flags.join(' + ')||'Same address').className=flags.length?'':'ok';
+   add(item,'code',description);
+  }
+  for(const [key,x] of a.nodes){
+   const y=b.nodes.get(key),flags=[];
+   let detail=x.addr+' · '+x.uri;
+   if(!y)flags.push('Missing from list');
+   else{
+    if(x.addr!==y.addr){flags.push('Index moved');detail+=' → '+y.addr}
+    if(x.type&&y.type){if(x.type!==y.type){flags.push('Type changed');detail+=' · '+x.type+' → '+y.type}}
+    else detail+=' · type unchecked';
+   }
+   const uri=b.names.get(x.addr.split(';')[0].slice(3));
+   if(uri&&uri!==x.uri){flags.push(b.addresses.has(x.addr)?'Address reused':'Index reassigned');detail+=' · old index now maps to '+uri}
+   row(flags,detail);
+  }
+  for(const [key,y] of b.nodes)if(!a.nodes.has(key))row(['New in list'],y.addr+' · '+y.uri);
+  heading.textContent=flagged+' of '+total+' identities flagged';
+ }catch(e){add(output,'p',e.message).id='msg'}
+}
+function reset(){example=false;output.replaceChildren();output.hidden=true;el('state').textContent='Ready for comparison'}
+function compare(){if(!example)el('state').textContent='Local input';output.hidden=false;run()}
+let example=false;
+function sample(){
+ example=true;
+ for(const id of ['old','new']){el(id+'File').ticket=null;el(id+'File').value=''}
+ el('old').value='ns=2;s=Speed | urn:line | Double\nns=2;s=Temp | urn:line | Double\nns=4;i=18 | urn:drive | Int32';
+ el('new').value='ns=3;s=Speed | urn:line | Double\nns=3;s=Temp | urn:line | Float\nns=4;i=18 | urn:drive | Int32\nns=2;s=Speed | urn:test | Double';
+ el('state').textContent='Example data';compare()
+}
+el('run').onclick=compare;
+el('sample').onclick=sample;
+function clearLists(){
+ for(const id of ['old','new']){el(id).value='';el(id+'File').ticket=null;el(id+'File').value=''}
+ reset()
+}
+el('clear').onclick=()=>{clearLists();el('old').focus()};
+function inventory(text){
+ let obj;
+ try{obj=JSON.parse(text)}catch{throw Error('Invalid JSON. Open an inventory, not a journal.')}
+ if(!obj||!Array.isArray(obj.items)||!obj.items.length||obj.items.length>1000||
+    obj.truncated||obj.depth_limited||obj.skipped?.length||
+    (obj.snapshot_version!==undefined&&obj.snapshot_version!==1))
+  throw Error('Expected a complete inventory with 1–1,000 items and no skipped entries.');
+ return obj.items.map((item,i)=>{
+  const fields=[item?.node_id,item?.namespace_uri,item?.data_type??''];
+  if(fields.some(v=>typeof v!=='string'||v!==v.trim()||/[\t\r\n]/.test(v))||
+     !fields[1]||!Number.isInteger(item.namespace_index)||
+     !fields[0].startsWith('ns='+item.namespace_index+';'))
+   throw Error('Check NodeId and namespace in inventory item '+(i+1)+'.');
+  return fields.join('\t')
+ }).join('\n')
+}
+function notice(message){
+ reset();output.hidden=false;add(output,'p',message).id='msg'
+}
+for(const id of ['old','new']){
+ const field=el(id),picker=el(id+'File'),side=id==='old'?'Before':'After';
+ field.oninput=()=>{
+  if(example)el(id==='old'?'new':'old').value='';
+  picker.ticket=null;picker.value='';reset()
+ };
+ picker.onchange=async()=>{
+  const file=picker.files[0];if(!file)return;
+  if(example)clearLists();
+  field.value='';reset();
+  const ticket=Symbol();picker.ticket=ticket;
+  try{
+   if(file.size>5000000)throw Error('File exceeds 5 MB.');
+   const raw=await file.text();
+   if(ticket!==picker.ticket)return;
+   const rows=/^\s*\{/.test(raw)?inventory(raw):raw;
+   const count=parse(rows,side).nodes.size;
+   field.value=rows;
+   el('state').textContent=side+' · '+count+' tags loaded'
+  }catch(e){if(ticket===picker.ticket)notice(e.message)}
+  finally{if(ticket===picker.ticket)picker.value=''}
+ };
+ el(id+'Save').onclick=()=>{
+  try{
+   const {nodes}=parse(field.value,side);
+   const rows=Array.from(nodes.values(),x=>[x.addr,x.uri,x.type||''].join('\t')).join('\n');
+   if(rows.length>500000)throw Error('Expanded list too long. Save fewer rows.');
+   const link=document.createElement('a');
+   link.href=URL.createObjectURL(new Blob([rows],{type:'text/plain;charset=utf-8'}));
+   link.download='opcua-'+side.toLowerCase()+'-'+new Date().toISOString().slice(0,10)+'.txt';
+   link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+   el('state').textContent=nodes.size+' tags · reopen this file under Before next time'
+  }catch(e){notice(e.message)}
+ }
+}
+sample();
+</script>
+</html>

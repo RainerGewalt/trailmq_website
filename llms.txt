@@ -18,6 +18,10 @@ Names are written exactly like this: TrailMQ, TrailSource, TrailTransfer, Trail 
 - Trail Evidence: one JSON record format with a hash chain, with verifiers in Go, Python and the browser. A verified journal is internally consistent; that does not show that its content is true or complete. Repository: https://github.com/RainerGewalt/trail-evidence
 - [Overview of the tools](https://trailmq.com/tools/)
 
+## Browser check
+
+- [Did the OPC UA namespace index change?](https://trailmq.com/opc-ua-nodeid-check/): Compare two pasted lists of numeric or string NodeIds and their session-specific namespace URIs locally. Flags index shifts, address reuse and optional type-label changes. Cannot reconstruct a missing baseline, browse a server or verify client access.
+
 ## Optional
 
 - [Wiki](https://trailmq.com/wiki/): background articles on MQTT, audit trails and regulated manufacturing.

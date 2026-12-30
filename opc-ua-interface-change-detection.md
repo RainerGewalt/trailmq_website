@@ -30,6 +30,8 @@ comparison below happens during a run of the adapter and needs a clone of the ta
 release, Go, Python and a local MQTT broker. If that is more than you want, see
 [When to use something else](#when-to-use-something-else).
 
+**Already have two tag lists?** [Check your OPC UA NodeIds]({{ '/opc-ua-nodeid-check/' | relative_url }}) locally in your browser. Paste the namespace URI from each session alongside each address to spot a moved index or a reused address. No installation required.
+
 ## Why a plain reconnect hides the change
 
 - **A namespace index can change.** Only the namespace URI is stable. The same
